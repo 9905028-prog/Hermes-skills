@@ -115,7 +115,7 @@ qrcode.new(url).save(f"xray_remote_{id}_qr.png")
 |------|----------------|----------------|------|
 | 公钥 | `pbk` | `realitySettings.publicKey` / `privateKey` 推导 | 客户端填公钥，服务端存私钥；用 X25519 推导 |
 | SNI | `sni` | `realitySettings.serverNames[]` | 任一值匹配即可 |
-| 短ID | `shortid` | `realitySettings.shortIds[]` | 任一值匹配；建议各服务器唯一 |
+| 短ID | `shortid` | `realitySettings.shortIds[]` | 任一值匹配；要求各服务器唯一 |
 | 指纹 | `fp` | 隐式（默认 chrome） | 客户端显式填 `chrome` |
 | 流控 | `flow` | `clients[].flow` | 必须均为 `xtls-rprx-vision` |
 | 目标站 | 无（客户端不填） | `realitySettings.dest` | **必须是真实外部站点:443，如 `www.microsoft.com:443`** |

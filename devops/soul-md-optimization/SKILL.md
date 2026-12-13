@@ -34,7 +34,7 @@ metadata:
 - SOUL.md 超过 50 行或包含配置记录/用户画像细节
 - 发现 SOUL 与 MEMORY 内容重复/冲突
 - 新增核心原则（如 test-then-report、parallel calls、finish the job）需入宪
-- 定期审计（建议月度）
+- 定期审计（每月执行一次）
 
 ---
 

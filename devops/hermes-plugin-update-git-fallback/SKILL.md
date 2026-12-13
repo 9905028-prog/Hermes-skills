@@ -65,7 +65,7 @@ hermes plugins list | grep holographic
 |------|------|
 | 网络依赖 | 需要能 git fetch 到 GitHub（或已配置国内镜像）。官方源不可达时，先设置 HERMES_REPO_URL 或使用 git 镜像。 |
 | catalog sha 唯一性 | .hermes-catalog.json 中的 sha 必须是该插件 Git commit 的完整 SHA（40 位 hex），否则 Hermes 可能因校验失败而回退到旧版本或报错。 |
-| 临时目录清理 | hermes plugins list 运行时会在 .hermes/plugins/ 下创建 .update-<random>/.repin-* 临时目录，升级后建议手动 rm -rf，防止下次排查时产生干扰。 |
+| 临时目录清理 | hermes plugins list 运行时会在 .hermes/plugins/ 下创建 .update-<random>/.repin-* 临时目录，升级后必须手动执行 `rm -rf .update-<random> .repin-*`，防止下次排查时产生干扰。 |
 | 双 install 同步 | 若有第二套 install，同步前确认 ~/.hermes/hermes-agent 与 ~/.hermes/installs/ff2b13d6.../workspace 的 holographic 目录内容一致。需要时可用 rsync -a ~/.hermes/plugins/holographic/ <target>/holographic/。 |
 | revert | 若升级后出现兼容性问题，`git checkout e9c47ea499e45b456efa8ccad82e2d9d73793116` 即可回滚到 v0.29.2。同时把 .hermes-catalog.json 的 sha 改回原值。 |
 

@@ -140,7 +140,7 @@ cd ~/.hermes/installs/ff2b13d63cfa9054/environments/d23d2386865d46b591d0d4d6f625
 
 ## 已知坑
 
-- **平台级 provider override 会覆盖全局 STT provider**：`platforms.<platform>.channel_overrides.<chat_key>.provider` 在微信（weixin）等渠道上曾被设成 `nvidia`，导致全局 `stt.provider: sensevoice` 失效，本地语音转写（sensevoice）不生效，用户反馈「微信识别不了语音」。修复方式：通过 `hermes config unset platforms.<platform>.channel_overrides.<chat_key>.provider` 及 `.model` 移除冲突的覆盖；STT provider 统一由全局 `stt.provider` 控制，**不建议在平台 override 里写 provider**，以免互相覆盖。
+- **平台级 provider override 会覆盖全局 STT provider**：`platforms.<platform>.channel_overrides.<chat_key>.provider` 在微信（weixin）等渠道上曾被设成 `nvidia`，导致全局 `stt.provider: sensevoice` 失效，本地语音转写（sensevoice）不生效，用户反馈「微信识别不了语音」。修复方式：通过 `hermes config unset platforms.<platform>.channel_overrides.<chat_key>.provider` 及 `.model` 移除冲突的覆盖；STT provider 统一由全局 `stt.provider` 控制，**禁止在平台 override 里写 provider**，以免互相覆盖。
 - **execute_code 的 Python 环境不加载 keychain 变量**：`os.environ.get('HERMES_AGNES_30_KEY')` 返回 None。必须先 `source ~/.hermes/scripts/keychain-env.sh`（在 terminal 的 bash 里跑），再把 key 传进 Python。
 - **`security find-generic-password -s <name>` 直接按 key 名查不到**：keychain 项存的是 `service=hermes.secrets` + `account=<VAR_NAME>`，必须 `security find-generic-password -s hermes.secrets -a HERMES_AGNES_30_KEY -w` 或走 keychain-env.sh。
 - `openrouter/free` 是 provider 端点名，不等于底层模型名。被问「你是什么模型」时只说运行时标注，不脑补模型家族名。

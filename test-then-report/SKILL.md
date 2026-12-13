@@ -45,7 +45,7 @@ tags: [[testing, verification, reporting, quality]]
 |-----------|---------|------|
 | **Python** | `python -m pytest` 或 `pytest` | 单元测试 |
 | **Python** | `python -m mypy .` 或 `ruff check` | 类型/lint |
-| **LLM 模型直调** | `terminal` 运行 Python 脚本（勿用 `execute_code`） | `execute_code` kernel 不继承 shell 环境变量（如 `NVIDIA_API_KEY` 会读 None）；先 `models.list()` 确认端点真实模型 ID；推理模型（Nemotron 等）优先读 `content`，为空再读 `reasoning_content`，`max_tokens` 建议 ≥200 避免截断 |
+| **LLM 模型直调** | `terminal` 运行 Python 脚本（勿用 `execute_code`） | `execute_code` kernel 不继承 shell 环境变量（如 `NVIDIA_API_KEY` 会读 None）；先 `models.list()` 确认端点真实模型 ID；推理模型（Nemotron 等）优先读 `content`，为空再读 `reasoning_content`，`max_tokens` 必须 ≥200 避免截断 |
 | **JavaScript** | `npm run test` 或 `yarn test` | 单元测试 |
 | **Go** | `go test ./...` | 单元测试 |
 | **Rust** | `cargo test` | 单元测试 |

@@ -355,7 +355,7 @@ hermes cron resume <job-id>
 - `devops/local-service-decommission`、`hermes-config-optimization`、`macos-memory-management`：批量修补 3 项核心缺失要素。
 
 **剩余问题**：
-- `hermes-config-optimization` P1 软化措辞（引用中的技术术语「日志建议」）— 可视 Anti-pattern 表合法最佳实践，无需强制清理。
+- `hermes-config-optimization` P1 引用中的技术术语「日志项」— 可视 Anti-pattern 表合法最佳实践，无需强制清理。
 
 **指标改进**：从 78 技能 55 OK/5 P0/18 P1 提升至 75 技能 74 OK/0 P0/1 P1。
 

@@ -651,7 +651,7 @@ print(prompt)
 - [ ] Critical data fetched in script (weather, time, fixed data)
 - [ ] Agent only does processing/search/formatting
 - [ ] Script has non-empty stdout
-- [ ] Recommendation-type cron jobs (model/param 建议) print a ranked list and never write config; user confirms before any config change (Failure Mode #37)
+- [ ] Recommendation-type cron jobs (model/param 推荐) print a ranked list and never write config; user confirms before any config change (Failure Mode #37)
 - [ ] After patching a cron `.py` script, `python3 -m py_compile` passes before running (Failure Mode #38)
 ### Script is self-contained:
 - [ ] Data collection uses Python urllib/requests, not agent tools (web_search/web_extract)

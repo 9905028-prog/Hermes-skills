@@ -35,7 +35,7 @@ cd "$DSA_REPO_ROOT" && "$DSA_PYTHON" scripts/check_env.py --config
 1. **best effort 刷新 DSA 数据**：`dsa_call.py market`（`send_notification=False`）生成 `reports/market_review_<date>.md`（涨跌家数/涨跌停/六指数表/板块样本）。DSA 的 LLM 分析层常超时退回占位模板，数据段仍有效——分析层不用它，由复盘 agent 自己写。
 2. **采集深度数据**：`python3 ~/.hermes/scripts/cron_stock_review_deep.py` → 单 JSON：三大指数 10 日 K 线+MA5/MA10+量能对比、DSA 报告全文、通达信行业板块、两组 Tavily 新闻（收盘复盘+催化）。`missing` 数组列缺失维度；缺什么就在报告里如实标注，**禁止脑补**。
 3. **按固定六段成文，合并一条消息**（结论先行）：
-   - ① 结论：一句话市场状态（趋势/震荡/事件后消化/下行修正）+ 建议仓位区间
+   - ① 结论：一句话市场状态（趋势/震荡/事件后消化/下行修正）+ 仓位区间
    - ② 盘面状态：指数 vs MA5/MA10、涨跌家数与上涨占比、涨跌停数与差、成交额较前日量变、大票 vs 成长分化
    - ③ 主线与轮动：领涨/领跌板块（TDX 行业 + DSA 题材两口径都要看），对照昨日主线判连续性（催化/量能/涨停梯队）
    - ④ 催化：2–4 条新闻（标题+来源+日期，区分当天/前日）
@@ -72,7 +72,7 @@ cd "$DSA_REPO_ROOT" && "$DSA_PYTHON" scripts/check_env.py --config
 分析函数返回一个 `AnalysisResult` 对象（或其列表），该对象具有丰富的结构。以下是其关键组件的简要概述，并附有真实的输出示例：
 
 `dashboard` 属性包含核心分析，分为四个主要部分：
-1.  **`core_conclusion`**: 一句话总结、信号类型和仓位建议。
+1.  **`core_conclusion`**: 一句话总结、信号类型和仓位区间。
 2.  **`data_perspective`**: 技术数据，包括趋势状态、价格位置、量能分析和筹码结构。
 3.  **`intelligence`**: 定性信息，如新闻、风险警报和积极催化剂。
 4.  **`battle_plan`**: 可操作的策略，包括狙击点（买/卖目标）、仓位策略和风险控制清单。
@@ -121,7 +121,7 @@ result = analyze_stock("600989")
 if result:
     print(f"股票: {result.name} ({result.code})")
     print(f"情绪得分: {result.sentiment_score}")
-    print(f"操作建议: {result.operation_advice}")
+    print(f"操作决策: {result.operation_advice}")
 ```
 
 **参考:** [`analyze_stock`](https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/src/services/analyzer_service.py)
@@ -156,7 +156,7 @@ from src.services.analyzer_service import analyze_stocks
 
 results = analyze_stocks(["600989", "000001"])
 for result in results:
-    print(f"股票: {result.name}, 操作建议: {result.operation_advice}")
+    print(f"股票: {result.name}, 操作决策: {result.operation_advice}")
 ```
 
 **参考:** [`analyze_stocks`](https://github.com/ZhuLinsen/daily_stock_analysis/blob/main/src/services/analyzer_service.py)

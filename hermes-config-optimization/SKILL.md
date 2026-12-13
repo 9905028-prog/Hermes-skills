@@ -137,15 +137,15 @@ hermes config get auxiliary.approval.model
 | 验证不匹配 | 配置值需确认 | 重新读取配置确认当前状态 |
 | 技能索引缺失 | 无 HERMES_SKILL_INDEX.md | 运行 `ls ~/.hermes/skills/ | grep -v '^\\.' | sort` 生成 |
 
-## 配置优化建议（本次会话验证）
+## 配置优化项（本次会话验证）
 
-| 平台 | 当前模型 | 状态 | 建议 |
+| 平台 | 当前模型 | 状态 | 操作 |
 |------|----------|------|------|
 | 飞书 | agnes-2.5-flash | ✅ 主力通讯面，稳定 | 无需变更 |
 | 微信 | agnes-2.5-flash | ⚠️ 未实跑验证 | 发测试消息验证连通性 |
 | 企微 | sensenova-6.8-flash-lite | ⚠️ 未实跑验证 | 考虑升级为标准版（公司复杂场景可能偏弱） |
 | QQ Bot | openrouter/free | ✅ 通知场景够用 | 无需变更 |
-| CLI/TUI | openrouter/free | ❌ 隐患：免费模型限流/排队/随机换模型 | **建议改为 agnes-2.5-flash 或 sensenova-6.8-flash** |
+| CLI/TUI | openrouter/free | ❌ 隐患：免费模型限流/排队/随机换模型 | **改为 agnes-2.5-flash 或 sensenova-6.8-flash** |
 
 ### CLI 模型选择优先级
 ```
@@ -219,7 +219,7 @@ grep "conversation turn" ~/.hermes/logs/agent.log | grep -oE "platform=\S+ model
 | v1.15 | 2026-10-10 | 配置编辑路径重写：明确「系统 python3 有 yaml / gateway venv 无 yaml / execute_code 沙箱无 yaml」三环境差异（旧版误导 execute_code+subprocess 为唯一路，导致直接 import yaml 反复失败）；黑名单「gateway 内禁止重启脚本」修正——`gw-oneshot-restart.sh` 走 launchctl 脱壳通道可绕过 writer-guard（本机已固化放行），旧表述过于绝对 |
 | v1.14 | 2026-10-04 | per-platform-model-routing.md 新增「/new 横幅显示的模型 ≠ 实际路由模型」小节（`gateway.reset.header_default` 是静态 i18n 字符串恒等于全局 `model.default`，不受任何 override 影响），黑名单补对应 anti-pattern；修正 weixin 条目——channel_overrides 实测存在于 config.yaml `platforms.weixin` 块内，不再标「未验证」 |
 | v1.13 | 2026-10-04 | context-compression.md「per-model 窗口 pin」补双写规则：命名 custom provider（`providers:` 段）运行标签是 `custom`，只写 `model_overrides.<provider名>` 会静默落空（日志仍打 `Could not detect context length ... falling back to 256,000`），须双写 `model_overrides.custom.<model>`；SKILL.md 黑名单补对应 anti-pattern |
-| v1.12 | 2026-10-04 | context-compression.md 新增「per-model 窗口 pin」小节：`model_overrides.<provider>.<model>.context_window` 为 step 0b 解析（先于 catalog/探测）、合法键仅 5 个（输出长度无 per-model 位）、`Could not detect context length` 告警的验证门与「日志建议 model.context_length 对非默认模型无效」陷阱；补 platform-latency-diagnostics.md 指针 |
+| v1.12 | 2026-10-04 | context-compression.md 新增「per-model 窗口 pin」小节：`model_overrides.<provider>.<model>.context_window` 为 step 0b 解析（先于 catalog/探测）、合法键仅 5 个（输出长度无 per-model 位）、`Could not detect context length` 告警的验证门与「日志要求 model.context_length 对非默认模型无效」陷阱；补 platform-latency-diagnostics.md 指针 |
 | v1.10 | 2026-09-30 | 高优先级清单新增 AGENTS.md 移除（非开发场景）、prompt_caching.strategy 优化、runtime_footer 开启三项；新增 references/performance-optimization.md：延迟诊断决策表、瓶颈定位流程图、AGENTS.md 处理步骤、模型选择方案、15秒→2.6秒优化案例参考 |
 | v1.11 | 2026-10-02 | per-platform-model-routing.md「测各模型速度」改写为 curl 直连法：urllib 在 macOS 系统 Python 上全 provider 报 CERTIFICATE_VERIFY_FAILED（假象）故禁用；附可直跑的 probe() 脚本、响应判读三件套（content/reasoning/error）、推理模型计时陷阱（max_tokens 被 reasoning 吃光≠模型挂）、限流反测规则（短窗口连测 429 不判死） |
 | v1.9 | 2026-09-30 | SKILL.md 新增 terminal 拦截时的 execute_code+subprocess 替代路径（yaml 缺失 → hermes config CLI 回退）；context-compression.md 新增「按模型指定压缩阈值」小节：compression.model_thresholds YAML 示例、子串匹配规则、全局 vs per-model 选型决策 |

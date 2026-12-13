@@ -1,6 +1,6 @@
 ---
 name: 自我审查与优化
-description: 定期全维度审查 Hermes 技能库、记忆、配置、cron 任务，输出优化建议与风险清单。每月自动执行一次。
+description: 定期全维度审查 Hermes 技能库、记忆、配置、cron 任务，输出优化项与风险清单。每月自动执行一次。
 version: 1.0.0
 category: devops
 tags: [self-review, optimization, audit, cron, maintenance]
@@ -18,10 +18,10 @@ license: MIT
 |--------|---------|------|
 | **CP-1** | 执行前 | 确认无其他维护任务并行（避免 gc/doctor 冲突） |
 | **CP-2** | 技能库扫描 | 结构完整性 < 80% → 标记需修复技能 |
-| **CP-3** | 记忆体检 | memory/user 超 80% 上限 → 触发瘦身建议 |
+| **CP-3** | 记忆体检 | memory/user 超 80% 上限 → 触发 memory-compaction 技能 |
 | **CP-4** | 配置漂移 | config.yaml 与运行时不一致 → 记录差异 |
 | **CP-5** | cron 存活 | 任务 > 7 天未成功执行 → 标记失效 |
-| **CP-6** | 依赖版本 | 关键包落后上游 > 2 个 minor → 升级建议 |
+| **CP-6** | 依赖版本 | 关键包落后上游 > 2 个 minor → 必须升级 |
 | **CP-7** | 日志异常 | 近 7 天 ERROR/WARN > 50 条/天 → 根因排查 |
 | **STOP** | 任意检查点报 critical | 暂停常规优化，优先处理阻断项 |
 
@@ -48,7 +48,7 @@ flowchart TD
 ### 2. 记忆使用率体检
 - 读取 `~/.hermes/memories/memory.md`、`~/.hermes/memories/user.md` 字符数与上限
 - 超 80% → 给出瘦身候选条目（按最后引用时间、信息密度排序）
-- 超 95% → 标记 critical，建议立即执行 `memory-compaction` 技能
+- 超 95% → 标记 critical，立即执行 `memory-compaction` 技能
 
 ### 3. 配置一致性校验
 - 对比 `config.yaml` 与运行时生效值（`hermes config get` / 进程环境变量）
@@ -63,7 +63,7 @@ flowchart TD
 ### 5. 关键依赖版本对比
 - 核心包：`hermes`、`mihomo`、`node`、`pnpm`、`python`、`git`
 - 对比本地版本与上游最新稳定版（GitHub API / 官网）
-- 落后 ≥2 minor → 升级建议入报告
+- 落后 ≥2 minor → 升级入报告
 
 ### 6. 日志异常聚合
 - 扫描 `~/.hermes/logs/agent.log`、gateway 日志、cron 输出目录
