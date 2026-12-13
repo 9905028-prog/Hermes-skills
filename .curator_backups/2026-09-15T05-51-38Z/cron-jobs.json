@@ -1,0 +1,634 @@
+{
+  "jobs": [
+    {
+      "id": "03e8cceb2e0b",
+      "name": "股市复盘",
+      "prompt": "读取脚本 cron_stock_review.py 输出的 JSON 数据。\n\n## 分支判断（先看 status 字段）\n- status=market_closed：今天是节假日休市，直接输出一行\"今日休市，跳过复盘\"，不推复盘内容。\n- status=ok：按下方格式组织为中文复盘推送。\n- 其他错误：如实说明数据获取失败。\n\n## status=ok 时的输出格式\n\n### 1. 【三大指数走势】\n用表格展示上证/深证/创业板 收盘价、涨跌幅、成交额\n\n### 2. 【板块动向】\n从 sectors.up / sectors.down 各取前 3 个行业板块（名称+涨跌幅%）；sectors.ok 为 false 时标注\"板块数据获取失败\"\n\n### 3. 【市场概况】\n- 总成交额（亿）\n- 三大指数涨跌分布（几涨几跌）\n- 数据来源说明\n\n### 4. 【市场资讯】\n- 优先提取 news.results 中 published 为当天的条目（2-3 条，标题+来源）；没有当天条目时标注\"资讯获取失败\"\n- 注意 results 已按 48 小时时效过滤，仍要甄别是否当天内容\n\n### 5. 【一句话总结】\n基于数据给出简洁的市场总结\n\n所有结果合并为一条消息推送。如果数据不足，如实说明。",
+      "skills": [],
+      "skill": null,
+      "model": "agnes-3.0-flash",
+      "provider": "agnes",
+      "base_url": null,
+      "script": "cron_stock_review.py",
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 15 * * 1-5",
+        "display": "30 15 * * 1-5"
+      },
+      "schedule_display": "30 15 * * 1-5",
+      "repeat": {
+        "times": null,
+        "completed": 87
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-06-09T19:10:03.538383+08:00",
+      "next_run_at": "2026-09-15T15:30:00+08:00",
+      "last_run_at": "2026-09-14T15:31:52.214309+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "file",
+        "terminal",
+        "web"
+      ],
+      "workdir": null,
+      "profile": null,
+      "fire_claim": null,
+      "failure_streak": 0,
+      "last_dispatch": {
+        "scheduled_at": "2026-09-14T15:30:00+08:00",
+        "dispatched_at": "2026-09-14T15:30:30.405982+08:00",
+        "lateness_seconds": 30.4,
+        "kind": "on_time"
+      },
+      "timeout": 1800,
+      "provider_snapshot": null,
+      "model_snapshot": null
+    },
+    {
+      "id": "7592bd669c64",
+      "name": "每日天气+新闻",
+      "prompt": "每日天气+新闻\n\n## 前置脚本\n运行：python3 ~/.hermes/scripts/cron_weather_news.py\n（脚本已验证可用：自动拉取 open-meteo 武汉7天预报 + wttr.in 兜底，直接输出格式化天气卡片，无需额外处理）\n\n## 数据源指向（按序使用，不重新搭建）\n1. 天气：脚本内置 open-meteo 主源 + wttr.in 兜底，直接采用脚本输出\n2. 新闻：web_search（Tavily）——搜索维度：\"今日国际新闻 最新\"、\"今日财经新闻 股市 经济\"、\"今日科技新闻 AI 互联网\"、\"今日体育新闻 赛事\"、\"今日社会民生新闻\"、\"今日热点新闻 2026年9月\"\n\n## 处理要求\n- 天气：保持脚本输出原格式（温度/天气描述/湿度/风速 + 未来7天）\n- 新闻：整理为4-5个板块，每板块5-8条，标题优先（标题+一句话说明），避免冗长摘要\n- 整体控制在800字以内，合并为一条消息推送\n- 脚本缺失或失败时：天气用 web_search 搜\"武汉今日天气\"兜底，新闻正常走 web_search，不要报错中断\n\n## 推送纪律（防 iLink 限流）\n- 全部输出合并为一条消息推送，禁止中途发进度消息、禁止分段发送\n- 若需分次调用工具（搜索/脚本），只在最终一次输出结果",
+      "skills": [],
+      "skill": null,
+      "model": "agnes-3.0-flash",
+      "provider": "agnes",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "cron_weather_news.py",
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 8 * * *",
+        "display": "30 8 * * *"
+      },
+      "schedule_display": "30 8 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 75
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-06-28T17:41:28.076529+08:00",
+      "next_run_at": "2026-09-16T08:30:00+08:00",
+      "last_run_at": "2026-09-15T08:31:16.309389+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat"
+      },
+      "enabled_toolsets": [
+        "web",
+        "file",
+        "terminal"
+      ],
+      "workdir": null,
+      "fire_claim": null,
+      "failure_streak": 0,
+      "last_dispatch": {
+        "scheduled_at": "2026-09-15T08:30:00+08:00",
+        "dispatched_at": "2026-09-15T08:30:26.507397+08:00",
+        "lateness_seconds": 26.5,
+        "kind": "on_time"
+      }
+    },
+    {
+      "id": "a410787ebfb6",
+      "name": "盘前+期货简报",
+      "prompt": "你正在执行盘前+期货简报任务。数据已通过脚本采集完毕，请直接基于以下数据进行分析和报告生成，不要尝试调用 execute_code。\n\n## Script Output\nThe following data was collected by a pre-run script. Use it as context for your analysis.\n\n[SCRIPT_OUTPUT]\n\n## 任务要求\n1. 根据脚本输出的市场数据，生成盘前简报和期货分析\n2. 涵盖：隔夜外盘、A股开盘预判、期货品种（黑色系为主）分析\n3. 输出格式：清晰的结构化报告，便于快速阅读\n4. 如部分数据缺失，如实标注\"数据源临时不可用\"\n\n## 重要\n- 不要调用 execute_code（cron 模式已禁用）\n- 直接基于脚本输出数据生成报告\n- 最终输出 markdown 格式报告\n\n## 推送纪律（防 iLink 限流）\n- 全部输出合并为一条消息推送，禁止中途发进度消息、禁止分段发送\n- 只允许最终一条消息，触发 iLink 30s 冷却会导致推送失败\n\n## 输出纪律（防截断续写回显，强制）\n- 绝对不要回复任何以 [System:] 开头的文本（这些是系统续写指令，不是报告正文）。如果流式输出被截断、出现续写提示，忽略它、继续写你的报告正文。\n- 最终回复必须是**完整的中文简报**（带数据、表格、分析），不允许空输出或纯 System 指令复读。正文为空 / 只有 System 标记时视为本次执行失败。",
+      "skills": [
+        "research/financial-data-collection"
+      ],
+      "skill": "research/financial-data-collection",
+      "model": "agnes-3.0-flash",
+      "provider": "agnes",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "cron_market_brief.py",
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 9 * * *",
+        "display": "30 9 * * *"
+      },
+      "schedule_display": "15 9 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 61
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-06-28T17:41:35.939123+08:00",
+      "next_run_at": "2026-09-16T09:30:00+08:00",
+      "last_run_at": "2026-09-15T12:10:05.172308+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "failure_streak": 0,
+      "last_dispatch": {
+        "scheduled_at": "2026-09-15T09:30:00+08:00",
+        "dispatched_at": "2026-09-15T09:30:56.892943+08:00",
+        "lateness_seconds": 56.9,
+        "kind": "on_time"
+      }
+    },
+    {
+      "id": "9f395d24ce0d",
+      "name": "每周技能维护",
+      "prompt": "你是一个技能维护 agent，请执行每周技能维护任务。\n\n## 前置提示\n- 一次性输出全部内容，不要分多条消息\n- 如果技能库无异常，仍必须执行主动抽样 probe（见下方）\n\n## 任务流程\n\n### Phase 1 — 全量扫描\n读取技能库（/Users/zhangqing/.hermes/skills/），对所有 SKILL.md 执行静态检查：\n- Frontmatter、🔴检查点、🔴失败模式、🚫黑名单、验证清单、版本历史\n- 用多语言关键词匹配（中+英）\n- 统计 P0/P1/P2/健康 分布\n\n### Phase 2 — 主动抽样 Probe（每次必执行，不可跳过）\n即使 Phase 1 全为健康，也必须：\n1. 从技能库中**随机抽取 5 个技能**（排除已修复刚完成的，排除 archive）\n2. 对每个被抽中技能执行 darwin-skill Phase 2 实测验证（dim8）：\n   - 读取 SKILL.md，设计 2-3 个典型用户 prompt\n   - 在代理内部模拟执行，评估输出质量\n   - 对比当前声称能力 vs 实际输出，打分 dim8\n   - 如果 dim8 ≤ 6 分 → 标记为待优化候选，执行补丁式修订\n   - 如果 dim8 ≥ 7 分 → 记录为通过\n3. 汇总 probe 结果，标注哪些技能存在隐性缺陷\n\n### Phase 3 — 影子复盘\n- 回顾最近 7 天的技能执行失败模式\n- 检查是否有新问题需补充到技能体\n- 如果 probe 发现隐性缺陷，更新对应技能\n\n### 输出格式\n结构化为报告，包含：\n- Phase 1 扫描结果（统计表格）\n- Phase 2 主动抽样 probe 结果（5 个技能，每个：技能名、实测评分 dim8、是否通过、发现的问题）\n- Phase 3 影子复盘\n- 本周进化操作汇总（修改了哪些技能、Δ分数）\n- 如果有操作，记录 git commit 摘要\n\n## 关键约束\n- **Phase 2 不可因 Phase 1 全健康而跳过** — 主动 probe 是强制步骤\n- 如果连续 N 轮 probe 均未发现问题，扩大抽样范围到 8-10 个\n- 如果 probe 发现问题但修复后 Δ<2，触发探索性重写\n\n## 推送纪律（防 iLink 限流，强制）\n- 全部输出合并为**一条**消息推送，禁止中途发进度消息、禁止分段发送\n- 若需分次调用工具（脚本/搜索/读写），只在最终一次输出结果\n- 单条消息控制在 800 字以内，超出则精简而非拆条\n",
+      "skills": [
+        "research/darwin-skill",
+        "research/skill-evolver",
+        "devops/skill-evolution-system"
+      ],
+      "skill": "research/darwin-skill",
+      "model": "agnes-3.0-flash",
+      "provider": "agnes",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "cron_skill_weekly.py",
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 0",
+        "display": "0 9 * * 0"
+      },
+      "schedule_display": "0 9 * * 0",
+      "repeat": {
+        "times": null,
+        "completed": 13
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-06-28T17:41:38.760173+08:00",
+      "next_run_at": "2026-09-20T09:00:00+08:00",
+      "last_run_at": "2026-09-13T09:06:26.024865+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "failure_streak": 0,
+      "last_dispatch": {
+        "scheduled_at": "2026-09-13T09:00:00+08:00",
+        "dispatched_at": "2026-09-13T09:00:38.972978+08:00",
+        "lateness_seconds": 39.0,
+        "kind": "on_time"
+      }
+    },
+    {
+      "id": "1eed99180d97",
+      "name": "每日早报",
+      "prompt": "读取脚本 cron_daily_news.py 输出的原始新闻标题 JSON，按板块（时政/国际/财经/科技/体育/社会）去重、筛选高质量标题，格式化推送。每个板块精选 10 条，总输出控制在 1500 字以内。所有结果合并为一条消息推送。",
+      "skills": [],
+      "skill": null,
+      "model": "agnes-3.0-flash",
+      "provider": "agnes",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "cron_daily_news.py",
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "15 7 * * *",
+        "display": "15 7 * * *"
+      },
+      "schedule_display": "15 7 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 53
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-07-08T11:44:24.623157+08:00",
+      "next_run_at": "2026-09-16T07:15:00+08:00",
+      "last_run_at": "2026-09-15T08:04:02.867208+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat"
+      },
+      "enabled_toolsets": [
+        "file",
+        "terminal"
+      ],
+      "workdir": null,
+      "fire_claim": null,
+      "failure_streak": 0,
+      "last_dispatch": {
+        "scheduled_at": "2026-09-15T07:15:00+08:00",
+        "dispatched_at": "2026-09-15T07:15:00.114539+08:00",
+        "lateness_seconds": 0.1,
+        "kind": "on_time"
+      }
+    },
+    {
+      "id": "7dcbb0f8c2b5",
+      "name": "Hermes 使用技巧公众号文章",
+      "prompt": "执行 Hermes 文章采集任务：\n1. 运行脚本 python3 ~/.hermes/scripts/cron_sogou_hermes.py（搜狗微信\"文章+最新\"CDP通道，自动拉起Chrome CDP，30天时效窗口，脚本自动去重并上传到IMA知识库「Hermes技巧-2026」）\n2. 脚本输出摘要（窗口内篇数、IMA上传成功/失败数）\n3. 不要推送到微信，只完成采集+上传\n4. 禁止修改脚本中的 KB_ID（当前值=Hermes技巧-2026，已验证）\n5. 若脚本报\"Chrome CDP 不可用\"或\"被弹回首页(疑似验证码)\"，记录失败原因即可，不要改脚本",
+      "skills": [],
+      "skill": null,
+      "model": "agnes-3.0-flash",
+      "provider": "agnes",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "cron_sogou_hermes.py",
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "15 13 * * *",
+        "display": "15 13 * * *"
+      },
+      "schedule_display": "15 13 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 28
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-07-31T16:47:57.696734+08:00",
+      "next_run_at": "2026-09-16T13:15:00+08:00",
+      "last_run_at": "2026-09-15T13:26:55.823144+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat"
+      },
+      "enabled_toolsets": [
+        "web",
+        "terminal"
+      ],
+      "workdir": "/Users/zhangqing/workspace",
+      "fire_claim": null,
+      "failure_streak": 0,
+      "last_dispatch": {
+        "scheduled_at": "2026-09-15T13:15:00+08:00",
+        "dispatched_at": "2026-09-15T13:15:36.019751+08:00",
+        "lateness_seconds": 36.0,
+        "kind": "on_time"
+      }
+    },
+    {
+      "id": "662ca7c38939",
+      "name": "Hermes 周日升级",
+      "prompt": "执行 Hermes 完整升级流程，升级完成后向我汇报结果。\n\n## 升级步骤\n\n### 1. 终止 Hermes Gateway（macOS）\n停止当前 Gateway：\n```\npkill -f \"hermes_cli.main.*gateway\" 2>/dev/null || true\npkill -f \"hermes-web-ui\" 2>/dev/null || true\nsleep 2\n```\n验证进程已终止：\n```\npgrep -f \"hermes_cli.main\" || echo \"Gateway 已停止\"\n```\n\n### 2. 升级 Hermes Agent\n```\ncd ~/.hermes/hermes-agent\ngit pull --ff-only\n```\n如果 git pull 失败（非 fast-forward），尝试：\n```\ngit stash && git pull --rebase --autostash\n```\n\n清理缓存：\n```\nfind ~/.hermes/hermes-agent -type d -name \"__pycache__\" -exec rm -rf {} + 2>/dev/null || true\nfind ~/.hermes/hermes-agent/venv -type d -name \"__pycache__\" -exec rm -rf {} + 2>/dev/null || true\n```\n\n重新安装依赖（使用国内镜像）：\n```\n~/.hermes/hermes-agent/venv/bin/pip install -e ~/.hermes/hermes-agent --quiet --index-url https://pypi.tuna.tsinghua.edu.cn/simple\n```\n\n### 3. 升级 Web UI（如有）\n```\ncd ~/.hermes/hermes-agent/web\nnpm install --registry https://registry.npmmirror.com\nnpm run build\n```\n\n### 4. 记录升级前后版本\n升级前版本：hermes --version\n升级后版本：hermes --version\n\n### 5. 重启 Hermes 服务\n重新拉起 Hermes Gateway（前台模式，macOS 用 run）：\n```\nnohup ~/.hermes/hermes-agent/venv/bin/python -m hermes_cli.main gateway run --external-supervisor > ~/.hermes/logs/gateway.new.log 2>&1 &\nsleep 5\n```\n\n启动 Web UI：\n```\nhermes-web-ui stop 2>/dev/null || true\nhermes-web-ui start 8648 &\nsleep 3\n```\n\n### 6. 验证服务\n```\nhermes gateway status\ncurl -s -o /dev/null -w \"%{http_code}\" http://localhost:8648\n```\n\n### 7. 汇报结果\n用中文向我汇报以下内容：\n- 升级前版本号\n- 升级后版本号\n- 各步骤是否成功（git pull、pip install、npm build）\n- 服务是否正常运行\n- 如有错误，详细说明\n\n## 重要约束\n- macOS 环境，不要用 taskkill、start、.exe 等 Windows 命令\n- 所有路径用 ~/.hermes/ 开头\n- venv 路径：~/.hermes/hermes-agent/venv/bin/\n- pip 安装时用国内镜像加速\n\n## 推送纪律（防 iLink 限流，强制）\n- 全部输出合并为**一条**消息推送，禁止中途发进度消息、禁止分段发送\n- 若需分次调用工具（脚本/搜索/读写），只在最终一次输出结果\n- 单条消息控制在 800 字以内，超出则精简而非拆条\n",
+      "skills": [],
+      "skill": null,
+      "model": "agnes-3.0-flash",
+      "provider": "agnes",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 12 * * 0",
+        "display": "0 12 * * 0"
+      },
+      "schedule_display": "0 12 * * 0",
+      "repeat": {
+        "times": null,
+        "completed": 2
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-02T10:59:21.933584+08:00",
+      "next_run_at": "2026-09-20T12:00:00+08:00",
+      "last_run_at": "2026-09-06T12:07:45.035219+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": {
+        "at": "2026-09-13T12:02:13.159775+08:00",
+        "by": "zhangqingdeMacBook-Air.local:62046:55a32573d6f94a6988b886faac394d9a"
+      },
+      "failure_streak": 0,
+      "last_dispatch": {
+        "scheduled_at": "2026-09-13T12:00:00+08:00",
+        "dispatched_at": "2026-09-13T12:00:12.768536+08:00",
+        "lateness_seconds": 12.8,
+        "kind": "on_time"
+      }
+    },
+    {
+      "id": "ea5dd5cb8fd8",
+      "name": "WeChat 连接监控",
+      "prompt": "运行 WeChat 连接健康检查脚本",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "watchdog_wechat.py",
+      "no_agent": true,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 30,
+        "display": "every 30m"
+      },
+      "schedule_display": "every 30m",
+      "repeat": {
+        "times": null,
+        "completed": 758
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-04T13:45:12.202548+08:00",
+      "next_run_at": "2026-09-15T14:03:39.876338+08:00",
+      "last_run_at": "2026-09-15T13:33:39.876338+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "failure_streak": 0,
+      "last_dispatch": {
+        "scheduled_at": "2026-09-15T13:33:34.394661+08:00",
+        "dispatched_at": "2026-09-15T13:33:39.231640+08:00",
+        "lateness_seconds": 4.8,
+        "kind": "on_time"
+      }
+    },
+    {
+      "id": "mem_maint_001",
+      "name": "记忆整理",
+      "prompt": "执行记忆文件维护任务：\n\n1. 检查 MEMORY.md 和 USER.md 的容量状态\n2. 运行 memory_maintenance.py 检测重复/过时内容\n3. 如有低风险过时内容，自动清理\n4. 如有高风险变更，展示 diff 等待确认\n5. 生成维护报告并保存\n\n所有结果合并为一条消息推送。",
+      "skills": [
+        "self-improving-meta-skill"
+      ],
+      "skill": "self-improving-meta-skill",
+      "model": "agnes-3.0-flash",
+      "provider": "agnes",
+      "base_url": null,
+      "script": "memory_maintenance.py",
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 10 * * 0",
+        "display": "0 10 * * 0"
+      },
+      "schedule_display": "每周日 10:00",
+      "repeat": {
+        "times": null,
+        "completed": 1
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-09-03T23:40:00+08:00",
+      "next_run_at": "2026-09-20T10:00:00+08:00",
+      "last_run_at": "2026-09-13T10:02:40.698691+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "deliver": "origin",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat"
+      },
+      "enabled_toolsets": [
+        "file",
+        "terminal"
+      ],
+      "workdir": null,
+      "fire_claim": null,
+      "failure_streak": 0,
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-09-13T10:00:00+08:00",
+        "dispatched_at": "2026-09-13T10:00:50.589166+08:00",
+        "lateness_seconds": 50.6,
+        "kind": "on_time"
+      }
+    },
+    {
+      "id": "07e42290db1a",
+      "name": "Hermes 每周观测与长尾复盘",
+      "prompt": "",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "cron_observability_weekly.sh",
+      "no_agent": true,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 8 * * 1",
+        "display": "0 8 * * 1"
+      },
+      "schedule_display": "0 8 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 1
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-09-11T19:40:03.469028+08:00",
+      "next_run_at": "2026-09-21T08:00:00+08:00",
+      "last_run_at": "2026-09-14T08:00:10.414481+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "scope_id": null
+      },
+      "enabled_toolsets": [
+        "terminal"
+      ],
+      "workdir": null,
+      "failure_deliver": "local",
+      "last_dispatch": {
+        "scheduled_at": "2026-09-14T08:00:00+08:00",
+        "dispatched_at": "2026-09-14T08:00:07.829312+08:00",
+        "lateness_seconds": 7.8,
+        "kind": "on_time"
+      },
+      "fire_claim": null
+    },
+    {
+      "id": "a72dfc57d11f",
+      "name": "OpenRouter免费模型周检",
+      "prompt": "你是 Hermes 配置维护 agent。任务：从 OpenRouter 选出本周能力最强的 3 个免费模型，写入 config.yaml 的 fallback_providers（provider=openrouter），供智能路由调度。严格按以下步骤执行，不要自行发挥：\n\n【第1步 采集】运行（脚本已完成抓模型目录+实测TTFT+评分，只需读它的 stdout JSON）：\n  python3 /Users/zhangqing/.hermes/scripts/cron_openrouter_free_models.py\n脚本 stdout 末尾是 JSON：{ok, top3[], note, report, candidates}。日志行（[HH:MM:SS]开头）可忽略。\n- 若命令 exit 非0 或 ok!=true：数据源故障，不改任何配置，最终回复『本周跳过：OpenRouter 数据源不可用』并结束。\n- 若 top3 为空（note 说明全部已在配置或无新候选）：不改配置，最终回复『本周无新免费模型候选，保持现有 fallback 配置』并结束。\n\n【第2步 写配置】仅当 top3 非空。先用 Python 读固定名单文件 /Users/zhangqing/.hermes/config/openrouter_pinned.txt（每行一个 model id，不存在则视为空），这些是用户手动指定的固定 openrouter 模型，**永远保留在 fallback 中，不得被本任务删除或覆盖**（若其在目录中已消失/403，则从 fallback 移除并在报告注明）。用 Python 执行（先备份，yaml.safe_load/dump，禁止手改 yaml 文本）：\n  备份 config.yaml 到 /Users/zhangqing/.hermes/backups/（带时间戳），然后：\n  读取 cfg['fallback_providers']，移除所有 provider==openrouter 的旧条目，把「pinned 名单 ∪ top3」按 final_score 从高到低追加为 {model: <id>, provider: openrouter}（pinned 的模型若不在 top3 中，final_score 视为最低位但仍保留；去重），保持其余条目（agnes/sensenova）原顺序不变，yaml.safe_dump 写回（allow_unicode=True, sort_keys=False）。\n\n【第3步 验证（必须全部做完才算完成）】\n  a) 重新 yaml.safe_load 读回 config.yaml，确认 fallback_providers 含全部 pinned 模型 + 存活的新 top3 且文件可解析；\n  b) grep OPENROUTER_API_KEY 与 HERMES_OPENROUTER_KEY /Users/zhangqing/.hermes/.env 确认 key 存在（不要回显值；provider 栈认 OPENROUTER_API_KEY，两者都应非空）；缺失则注明『key 缺失需补』；\n  c) 对每个写入的 openrouter 模型做一次真实请求冒烟测试，按两层判定：先带 Hermes 身份头（HTTP-Referer: https://hermes-agent.nousresearch.com、X-Title: Hermes Agent、User-Agent: HermesAgent/<版本>）curl 流式 chat/completions max_tokens=5，200 即通过；若裸 curl 报 403，不得直接判不可用——OpenRouter 对 agentic-harnesses-only 端点按调用方身份拦截，必须改用金标准 hermes chat -q \"Reply with exactly: OK\" --provider openrouter -m <model> -Q（走 Hermes 真实 provider 栈，最贴近 fallback 运行路径）再判一次；仅当金标准也失败/仍 403（确已下架）才从 fallback 移除并在报告说明（pinned 模型被移除也要在报告中明确提示用户更新 pinned 文件）。不需要重启 gateway（gateway 每轮重读 config.yaml，.env 按 mtime 热加载）。\n\n【第4步 最终报告】合并为一条结构化消息（不要分多条）：\n  - what changed: 新增/保留的 openrouter 模型（名称 + 上下文长度 + final_score + 实测TTFT），区分「本周新选」和「pinned 保留」\n  - what verified: yaml读回OK / key存在 / 冒烟测试结果 / 备份文件路径\n  - what not: 未重启gateway（热加载）；被移除的旧模型及原因\n  - remaining risks: 免费层限流(429)、模型随时可能下架、评分含静态估算仅供参考\n  附上 report 文件路径（第1步 JSON 的 report 字段）。",
+      "skills": [],
+      "skill": null,
+      "model": "agnes-3.0-flash",
+      "provider": "agnes",
+      "provider_snapshot": "agnes-3.0-flash@agnes",
+      "model_snapshot": "agnes-3.0-flash",
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 10 * * 0",
+        "display": "every sunday 10:00"
+      },
+      "schedule_display": "every sunday 10:00",
+      "repeat": {
+        "times": null,
+        "completed": 3
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-09-12T19:58:58.871137+08:00",
+      "next_run_at": "2026-09-20T10:00:00+08:00",
+      "last_run_at": "2026-09-13T11:51:07.987143+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "failure_streak": 0,
+      "deliver": "origin",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "scope_id": null
+      },
+      "enabled_toolsets": [
+        "terminal",
+        "file"
+      ],
+      "workdir": null,
+      "timeout": 1800,
+      "fire_claim": null,
+      "last_dispatch": {
+        "scheduled_at": "2026-09-13T10:00:00+08:00",
+        "dispatched_at": "2026-09-13T10:00:50.589166+08:00",
+        "lateness_seconds": 50.6,
+        "kind": "on_time"
+      }
+    }
+  ],
+  "updated_at": "2026-09-15T13:33:39.876796+08:00"
+}

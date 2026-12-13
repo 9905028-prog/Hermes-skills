@@ -1,0 +1,3 @@
+display_name: Download Annual Reports
+short_description: Download official annual report PDFs.
+default_prompt: Download official annual report PDFs for the listed companies I provide, save them under downloads, and produce a manifest with source links.

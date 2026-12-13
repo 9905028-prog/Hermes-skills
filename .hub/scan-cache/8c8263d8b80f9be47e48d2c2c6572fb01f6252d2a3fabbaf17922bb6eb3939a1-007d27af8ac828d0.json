@@ -1,0 +1,13 @@
+{
+  "source": "official",
+  "source_url": "official/finance\\lbo-model",
+  "bundle_hash": "sha256:8c8263d8b80f9be47e48d2c2c6572fb01f6252d2a3fabbaf17922bb6eb3939a1",
+  "scanner_version": "skills-guard-v1",
+  "verdict": "safe",
+  "trust_level": "builtin",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-07-31T14:49:58.262096+00:00",
+  "summary": "lbo-model: clean scan, no threats detected",
+  "fresh": true
+}

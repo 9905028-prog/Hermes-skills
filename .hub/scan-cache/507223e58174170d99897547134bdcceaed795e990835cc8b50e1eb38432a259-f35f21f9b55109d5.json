@@ -1,0 +1,44 @@
+{
+  "source": "auto-updater-skill",
+  "source_url": "auto-updater-skill",
+  "bundle_hash": "sha256:507223e58174170d99897547134bdcceaed795e990835cc8b50e1eb38432a259",
+  "scanner_version": "skills-guard-v2",
+  "verdict": "caution",
+  "trust_level": "community",
+  "findings": [
+    {
+      "pattern_id": "persistence_cron",
+      "severity": "medium",
+      "category": "persistence",
+      "file": "SKILL.md",
+      "line": 133,
+      "match": "- \u65b0\u589e Linux \u7cfb\u7edf crontab \u81ea\u542f\u914d\u7f6e",
+      "description": "modifies cron jobs"
+    },
+    {
+      "pattern_id": "sudo_usage",
+      "severity": "high",
+      "category": "privilege_escalation",
+      "file": "SKILL.md",
+      "line": 149,
+      "match": "A1: \u8bf7\u4ee5\u7ba1\u7406\u5458/root \u8eab\u4efd\u8fd0\u884c\u5b89\u88c5\u7a0b\u5e8f\uff08Windows \u53f3\u952e\u201c\u4ee5\u7ba1\u7406\u5458\u8eab\u4efd\u8fd0\u884c\u201d\uff0cLinux/macOS \u52a0 `sudo`\uff09\u3002",
+      "description": "uses sudo (privilege escalation)"
+    },
+    {
+      "pattern_id": "sudo_usage",
+      "severity": "high",
+      "category": "privilege_escalation",
+      "file": "SKILL.md",
+      "line": 161,
+      "match": "- macOS/Linux: \u6267\u884c `sudo autoupdater --uninstall`",
+      "description": "uses sudo (privilege escalation)"
+    }
+  ],
+  "rules": [
+    "persistence_cron",
+    "sudo_usage"
+  ],
+  "scanned_at": "2026-09-01T13:27:20.103291+00:00",
+  "summary": "auto-updater-skill: caution \u2014 3 finding(s) in persistence, privilege_escalation",
+  "fresh": true
+}

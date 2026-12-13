@@ -1,0 +1,4 @@
+interface:
+  display_name: "PDF Inspector"
+  short_description: "Classify PDFs; extract text, route scans to OCR"
+  default_prompt: "Use $pdf-inspector to classify this PDF, extract structured Markdown from text-based pages, and identify pages that need external OCR."

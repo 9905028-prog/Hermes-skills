@@ -1,0 +1,13 @@
+{
+  "source": "skills-sh/steipete/clawdis/gog",
+  "source_url": "https://github.com/steipete/clawdis/tree/f61666a6fa655d14d048b16338b1d49943399dea/skills/gog",
+  "bundle_hash": "sha256:022689e7f98faa2657d096b2aa014bb9b1e959ab28447e9b0093b460c16a919f",
+  "scanner_version": "skills-guard-v2",
+  "verdict": "safe",
+  "trust_level": "community",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-09-01T13:02:39.939290+00:00",
+  "summary": "gog: clean scan, no threats detected",
+  "fresh": true
+}

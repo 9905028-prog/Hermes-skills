@@ -1,0 +1,398 @@
+{
+  "jobs": [
+    {
+      "id": "03e8cceb2e0b",
+      "name": "股市复盘",
+      "prompt": "读取脚本 cron_stock_review.py 输出的 JSON 数据，按以下格式组织为中文复盘推送：\n\n1. 【三大指数走势】上证/深证/创业板 收盘价、涨跌幅、成交额\n2. 【领涨/领跌板块】行业 TOP5 + 概念 TOP5\n3. 【市场热度】涨跌家数、涨停/跌停数\n4. 【一句话总结】\n\n所有结果合并为一条消息推送。",
+      "skills": [],
+      "skill": null,
+      "model": "sensenova-6.7-flash-lite",
+      "provider": "sensenova-flash",
+      "base_url": null,
+      "script": "cron_stock_review.py",
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 15 * * *",
+        "display": "30 15 * * *"
+      },
+      "schedule_display": "30 15 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 62
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-06-09T19:10:03.538383+08:00",
+      "next_run_at": "2026-09-01T15:30:00+08:00",
+      "last_run_at": "2026-09-01T11:48:34.199349+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": "live adapter send failed: iLink sendmessage error: ret=None errcode=-14 errmsg=session timeout; live adapter delivery to weixin:o9cq80ylG83jweCSITObdlwWhugI@im.wechat failed: iLink sendmessage error: ret=None errcode=-14 errmsg=session timeout; delivery error: Weixin send failed: iLink sendmessage error: ret=None errcode=-14 errmsg=session timeout (target weixin:o9cq80ylG83jweCSITObdlwWhugI@im.wechat)",
+      "deliver": "origin",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null
+      },
+      "enabled_toolsets": [
+        "file",
+        "terminal"
+      ],
+      "workdir": null,
+      "profile": null,
+      "fire_claim": null,
+      "failure_streak": 0
+    },
+    {
+      "id": "7592bd669c64",
+      "name": "每日天气+新闻",
+      "prompt": "读取脚本 cron_weather_news.py 输出的天气+新闻简报，按以下要求处理并推送：\n\n1. 天气部分：保持原格式（温度、天气描述、湿度、风速）\n2. 新闻部分：去除重复、筛选有价值条目，控制在 5-6 条\n3. 整体控制在 500 字以内，简洁清晰\n\n直接格式化脚本输出内容即可，不要使用 web_search 或其他工具搜索新闻。",
+      "skills": [],
+      "skill": null,
+      "model": "sensenova-6.7-flash-lite",
+      "provider": "sensenova-flash",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "cron_weather_news.py",
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 7 * * *",
+        "display": "30 7 * * *"
+      },
+      "schedule_display": "30 7 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 46
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-06-28T17:41:28.076529+08:00",
+      "next_run_at": "2026-09-02T07:30:00+08:00",
+      "last_run_at": "2026-09-01T11:46:22.365472+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": "live adapter send failed: iLink sendmessage error: ret=None errcode=-14 errmsg=session timeout; live adapter delivery to weixin:o9cq80ylG83jweCSITObdlwWhugI@im.wechat failed: iLink sendmessage error: ret=None errcode=-14 errmsg=session timeout; delivery error: Weixin send failed: iLink sendmessage error: ret=None errcode=-14 errmsg=session timeout (target weixin:o9cq80ylG83jweCSITObdlwWhugI@im.wechat)",
+      "deliver": "origin",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat"
+      },
+      "enabled_toolsets": [
+        "web",
+        "file",
+        "terminal"
+      ],
+      "workdir": null,
+      "fire_claim": null,
+      "failure_streak": 0
+    },
+    {
+      "id": "a410787ebfb6",
+      "name": "盘前+期货简报",
+      "prompt": "",
+      "skills": [
+        "research/financial-data-collection"
+      ],
+      "skill": "research/financial-data-collection",
+      "model": "sensenova-6.7-flash-lite",
+      "provider": "sensenova-flash",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "cron_market_brief.py",
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "15 9 * * *",
+        "display": "15 9 * * *"
+      },
+      "schedule_display": "15 9 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 44
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-06-28T17:41:35.939123+08:00",
+      "next_run_at": "2026-09-02T09:15:00+08:00",
+      "last_run_at": "2026-09-01T11:56:54.198131+08:00",
+      "last_status": "error",
+      "last_error": "RuntimeError: Connection error.",
+      "last_delivery_error": "live adapter send failed: Cannot connect to host 127.0.0.1:52652 ssl:default [Connect call failed ('127.0.0.1', 52652)]; live adapter delivery to weixin:o9cq80ylG83jweCSITObdlwWhugI@im.wechat failed: Cannot connect to host 127.0.0.1:52652 ssl:default [Connect call failed ('127.0.0.1', 52652)]; delivery error: Weixin send failed: [Errno 2] No such file or directory (target weixin:o9cq80ylG83jweCSITObdlwWhugI@im.wechat)",
+      "deliver": "origin",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "failure_streak": 1
+    },
+    {
+      "id": "9f395d24ce0d",
+      "name": "每周技能维护",
+      "prompt": "你是一个技能维护 agent，请执行每周技能维护任务。\n\n## 前置提示\n- 一次性输出全部内容，不要分多条消息\n- 如果技能库无异常，仍必须执行主动抽样 probe（见下方）\n\n## 任务流程\n\n### Phase 1 — 全量扫描\n读取技能库（/Users/zhangqing/.hermes/skills/），对所有 SKILL.md 执行静态检查：\n- Frontmatter、🔴检查点、🔴失败模式、🚫黑名单、验证清单、版本历史\n- 用多语言关键词匹配（中+英）\n- 统计 P0/P1/P2/健康 分布\n\n### Phase 2 — 主动抽样 Probe（每次必执行，不可跳过）\n即使 Phase 1 全为健康，也必须：\n1. 从技能库中**随机抽取 5 个技能**（排除已修复刚完成的，排除 archive）\n2. 对每个被抽中技能执行 darwin-skill Phase 2 实测验证（dim8）：\n   - 读取 SKILL.md，设计 2-3 个典型用户 prompt\n   - 在代理内部模拟执行，评估输出质量\n   - 对比当前声称能力 vs 实际输出，打分 dim8\n   - 如果 dim8 ≤ 6 分 → 标记为待优化候选，执行补丁式修订\n   - 如果 dim8 ≥ 7 分 → 记录为通过\n3. 汇总 probe 结果，标注哪些技能存在隐性缺陷\n\n### Phase 3 — 影子复盘\n- 回顾最近 7 天的技能执行失败模式\n- 检查是否有新问题需补充到技能体\n- 如果 probe 发现隐性缺陷，更新对应技能\n\n### 输出格式\n结构化为报告，包含：\n- Phase 1 扫描结果（统计表格）\n- Phase 2 主动抽样 probe 结果（5 个技能，每个：技能名、实测评分 dim8、是否通过、发现的问题）\n- Phase 3 影子复盘\n- 本周进化操作汇总（修改了哪些技能、Δ分数）\n- 如果有操作，记录 git commit 摘要\n\n## 关键约束\n- **Phase 2 不可因 Phase 1 全健康而跳过** — 主动 probe 是强制步骤\n- 如果连续 N 轮 probe 均未发现问题，扩大抽样范围到 8-10 个\n- 如果 probe 发现问题但修复后 Δ<2，触发探索性重写",
+      "skills": [
+        "research/darwin-skill",
+        "research/skill-evolver",
+        "devops/skill-evolution-system"
+      ],
+      "skill": "research/darwin-skill",
+      "model": "sensenova-6.7-flash-lite",
+      "provider": "sensenova-flash",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "cron_skill_weekly.py",
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 0",
+        "display": "0 9 * * 0"
+      },
+      "schedule_display": "0 9 * * 0",
+      "repeat": {
+        "times": null,
+        "completed": 8
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-06-28T17:41:38.760173+08:00",
+      "next_run_at": "2026-09-06T09:00:00+08:00",
+      "last_run_at": "2026-09-01T11:57:14.253122+08:00",
+      "last_status": "error",
+      "last_error": "RuntimeError: Connection error.",
+      "last_delivery_error": "live adapter send failed: Cannot connect to host 127.0.0.1:52652 ssl:default [Connect call failed ('127.0.0.1', 52652)]; live adapter delivery to weixin:o9cq80ylG83jweCSITObdlwWhugI@im.wechat failed: Cannot connect to host 127.0.0.1:52652 ssl:default [Connect call failed ('127.0.0.1', 52652)]; delivery error: Weixin send failed: [Errno 2] No such file or directory (target weixin:o9cq80ylG83jweCSITObdlwWhugI@im.wechat)",
+      "deliver": "origin",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "failure_streak": 1
+    },
+    {
+      "id": "1eed99180d97",
+      "name": "每日早报",
+      "prompt": "读取脚本 cron_daily_news.py 输出的原始新闻标题 JSON，按板块（时政/国际/财经/科技/体育/社会）去重、筛选高质量标题，格式化推送。每个板块精选 3 条，总输出控制在 600 字以内。所有结果合并为一条消息推送。",
+      "skills": [],
+      "skill": null,
+      "model": "sensenova-6.7-flash-lite",
+      "provider": "sensenova-flash",
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "cron_daily_news.py",
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "45 6 * * *",
+        "display": "45 6 * * *"
+      },
+      "schedule_display": "45 6 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 33
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-07-08T11:44:24.623157+08:00",
+      "next_run_at": "2026-09-02T06:45:00+08:00",
+      "last_run_at": "2026-09-01T11:46:35.917815+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": "live adapter send failed: iLink sendmessage error: ret=None errcode=-14 errmsg=session timeout; live adapter delivery to weixin:o9cq80ylG83jweCSITObdlwWhugI@im.wechat failed: iLink sendmessage error: ret=None errcode=-14 errmsg=session timeout; delivery error: Weixin send failed: iLink sendmessage error: ret=None errcode=-14 errmsg=session timeout (target weixin:o9cq80ylG83jweCSITObdlwWhugI@im.wechat)",
+      "deliver": "weixin",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat"
+      },
+      "enabled_toolsets": [
+        "file",
+        "terminal"
+      ],
+      "workdir": null,
+      "fire_claim": null,
+      "failure_streak": 0
+    },
+    {
+      "id": "7dcbb0f8c2b5",
+      "name": "Hermes 使用技巧公众号文章",
+      "prompt": "读取脚本 cron_hermes_articles.py 输出的采集结果（含文章标题、链接、来源、关键词分类），按以下格式推送到微信：\n\n1. 如果文章数 >= 30 篇：精选 Top 30 按关键词分组，每组 3-5 篇，格式为「📌 关键词 → 标题 (来源)」\n2. 如果文章数 < 30 篇：全部列出，格式同上\n3. 如果文章数 < 5 篇：改为手动搜索补充后的结果推送\n\n每条文章格式：标题（加粗）+ 链接换行 + 来源标注\n\n开头加一句：「今日 Hermes 使用技巧文章采集完成，共 N 篇」\n\n注意：只推送一次，不分多条消息发送。",
+      "skills": [],
+      "skill": null,
+      "model": "sensenova-6.7-flash-lite",
+      "provider": "sensenova-flash",
+      "provider_snapshot": "custom",
+      "model_snapshot": "sensenova-6.7-flash-lite",
+      "base_url": null,
+      "script": "cron_hermes_articles.py",
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "30 12 * * *",
+        "display": "30 12 * * *"
+      },
+      "schedule_display": "30 12 * * *",
+      "repeat": {
+        "times": null,
+        "completed": 12
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-07-31T16:47:57.696734+08:00",
+      "next_run_at": "2026-09-01T12:30:00+08:00",
+      "last_run_at": "2026-09-01T11:47:03.668766+08:00",
+      "last_status": "ok",
+      "last_error": null,
+      "last_delivery_error": "live adapter send failed: iLink sendmessage error: ret=None errcode=-14 errmsg=session timeout; live adapter delivery to weixin:o9cq80ylG83jweCSITObdlwWhugI@im.wechat failed: iLink sendmessage error: ret=None errcode=-14 errmsg=session timeout; delivery error: Weixin send failed: iLink sendmessage error: ret=None errcode=-14 errmsg=session timeout (target weixin:o9cq80ylG83jweCSITObdlwWhugI@im.wechat)",
+      "deliver": "weixin",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat"
+      },
+      "enabled_toolsets": [
+        "web",
+        "terminal"
+      ],
+      "workdir": "/Users/zhangqing/workspace",
+      "fire_claim": null,
+      "failure_streak": 0
+    },
+    {
+      "id": "662ca7c38939",
+      "name": "Hermes 周日升级",
+      "prompt": "执行 Hermes 完整升级流程，升级完成后向我汇报结果。\n\n## 升级步骤\n\n### 1. 终止 Hermes 服务\n停止 Hermes 服务：\n```\nhermes gateway stop\n```\n等待 15 秒确保进程已终止。\n\n### 2. 升级 Hermes Agent\n```\ncd ~/AppData/Local/hermes/hermes-agent\ngit pull --ff-only\n```\n如果 git pull 失败（非 fast-forward），尝试：\n```\ngit stash && git pull --rebase --autostash\n```\n\n清理缓存：\n```\nfind \"venv\" -type d -name \"__pycache__\" -exec rm -rf {} + 2>/dev/null || true\n```\n\n重新安装依赖：\n```\n\"venv/Scripts/python.exe\" -m pip install -e . --quiet -i https://pypi.tuna.tsinghua.edu.cn/simple\n```\n\n### 3. 升级 Web UI\n```\ncd web/\nnpm install --registry https://registry.npmmirror.com\nnpm run build\n```\n\n### 4. 记录升级前后版本\n升级前版本：从日志或 hermes --version 获取\n升级后版本：hermes --version\n\n### 5. 重启 Hermes 服务\n重新拉起 Hermes 服务：\n```\nhermes gateway start\n```\n等待 30 秒。\n\n### 6. 验证服务\n```\nhermes gateway status\ncurl -s -o /dev/null -w \"%{http_code}\" http://localhost:8648\n```\n\n### 7. 汇报结果\n用中文向我汇报以下内容：\n- 升级前版本号\n- 升级后版本号\n- 各步骤是否成功（git pull、pip install、npm build）\n- 服务是否正常运行\n- 如有错误，详细说明",
+      "skills": [],
+      "skill": null,
+      "model": "sensenova-6.7-flash-lite",
+      "provider": "sensenova-flash",
+      "provider_snapshot": "custom",
+      "model_snapshot": "deepseek-v4-flash",
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 12 * * 0",
+        "display": "0 12 * * 0"
+      },
+      "schedule_display": "0 12 * * 0",
+      "repeat": {
+        "times": null,
+        "completed": 1
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-02T10:59:21.933584+08:00",
+      "next_run_at": "2026-09-06T12:00:00+08:00",
+      "last_run_at": "2026-09-01T11:57:04.226334+08:00",
+      "last_status": "error",
+      "last_error": "RuntimeError: Connection error.",
+      "last_delivery_error": "live adapter send failed: Cannot connect to host 127.0.0.1:52652 ssl:default [Connect call failed ('127.0.0.1', 52652)]; live adapter delivery to weixin:o9cq80ylG83jweCSITObdlwWhugI@im.wechat failed: Cannot connect to host 127.0.0.1:52652 ssl:default [Connect call failed ('127.0.0.1', 52652)]; delivery error: Weixin send failed: [Errno 2] No such file or directory (target weixin:o9cq80ylG83jweCSITObdlwWhugI@im.wechat)",
+      "deliver": "origin",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "failure_streak": 1
+    },
+    {
+      "id": "ea5dd5cb8fd8",
+      "name": "WeChat 连接监控",
+      "prompt": "运行 WeChat 连接健康检查脚本",
+      "skills": [],
+      "skill": null,
+      "model": null,
+      "provider": null,
+      "provider_snapshot": null,
+      "model_snapshot": null,
+      "base_url": null,
+      "script": "watchdog_wechat.py",
+      "no_agent": true,
+      "context_from": null,
+      "schedule": {
+        "kind": "interval",
+        "minutes": 10,
+        "display": "every 10m"
+      },
+      "schedule_display": "every 10m",
+      "repeat": {
+        "times": null,
+        "completed": 411
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-08-04T13:45:12.202548+08:00",
+      "next_run_at": "2026-09-01T12:37:18.250079+08:00",
+      "last_run_at": "2026-09-01T12:27:18.250079+08:00",
+      "last_status": "error",
+      "last_error": "1",
+      "last_delivery_error": null,
+      "deliver": "local",
+      "origin": {
+        "platform": "weixin",
+        "chat_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat",
+        "chat_name": null,
+        "thread_id": null,
+        "user_id": "o9cq80ylG83jweCSITObdlwWhugI@im.wechat"
+      },
+      "enabled_toolsets": null,
+      "workdir": null,
+      "fire_claim": null,
+      "failure_streak": 3
+    }
+  ],
+  "updated_at": "2026-09-01T12:27:18.250359+08:00"
+}

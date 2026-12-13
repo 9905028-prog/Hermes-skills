@@ -1,0 +1,34 @@
+{
+  "bundle_hash": "sha256:a91af5b8e5e43d7f692471a951447adcbf67a6ca0eecea2dd07368b8fab9e5da",
+  "scanner_version": "skills-guard-v17",
+  "source": "https://raw.githubusercontent.com/ZhuLinsen/daily_stock_analysis/main/SKILL.md",
+  "source_url": "https://raw.githubusercontent.com/ZhuLinsen/daily_stock_analysis/main/SKILL.md",
+  "trust_level": "community",
+  "verdict": "caution",
+  "findings": [
+    {
+      "pattern_id": "python_os_environ",
+      "severity": "high",
+      "category": "exfiltration",
+      "file": "scripts/check_env.py",
+      "line": 30,
+      "match": "os.environ[\"http_proxy\"] = proxy_url",
+      "description": "accesses os.environ outside comments/docstrings (potential env dump)"
+    },
+    {
+      "pattern_id": "python_os_environ",
+      "severity": "high",
+      "category": "exfiltration",
+      "file": "scripts/check_env.py",
+      "line": 31,
+      "match": "os.environ[\"https_proxy\"] = proxy_url",
+      "description": "accesses os.environ outside comments/docstrings (potential env dump)"
+    }
+  ],
+  "rules": [
+    "python_os_environ"
+  ],
+  "scanned_at": "2026-12-09T05:56:35.321356+00:00",
+  "summary": "stock_analyzer: caution \u2014 2 finding(s) in exfiltration",
+  "fresh": true
+}

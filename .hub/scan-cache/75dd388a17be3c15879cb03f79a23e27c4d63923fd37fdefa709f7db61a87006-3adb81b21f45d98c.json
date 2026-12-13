@@ -1,0 +1,25 @@
+{
+  "source": "official",
+  "source_url": "official/autonomous-ai-agents\\honcho",
+  "bundle_hash": "sha256:75dd388a17be3c15879cb03f79a23e27c4d63923fd37fdefa709f7db61a87006",
+  "scanner_version": "skills-guard-v1",
+  "verdict": "dangerous",
+  "trust_level": "builtin",
+  "findings": [
+    {
+      "pattern_id": "hermes_config_mod",
+      "severity": "critical",
+      "category": "persistence",
+      "file": "SKILL.md",
+      "line": 392,
+      "match": "Run `hermes honcho setup`. Ensure `memory.provider: honcho` is in `~/.hermes/config.yaml`.",
+      "description": "references Hermes configuration files directly"
+    }
+  ],
+  "rules": [
+    "hermes_config_mod"
+  ],
+  "scanned_at": "2026-07-31T14:49:57.833461+00:00",
+  "summary": "honcho: dangerous \u2014 1 finding(s) in persistence",
+  "fresh": true
+}

@@ -1,0 +1,13 @@
+{
+  "source": "skills-sh/steipete/clawdis/weather",
+  "source_url": "https://github.com/steipete/clawdis/tree/9d10dcb5d39d09be94f48a1bfce1dbfd7a256903/skills/weather",
+  "bundle_hash": "sha256:63b03756ec3f29619012e605bc992963cf602c208d8420af655b246e6327fd07",
+  "scanner_version": "skills-guard-v2",
+  "verdict": "safe",
+  "trust_level": "community",
+  "findings": [],
+  "rules": [],
+  "scanned_at": "2026-09-01T14:11:04.111196+00:00",
+  "summary": "weather: clean scan, no threats detected",
+  "fresh": true
+}

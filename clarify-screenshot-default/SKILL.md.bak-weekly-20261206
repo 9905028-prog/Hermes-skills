@@ -1,0 +1,36 @@
+---
+name: clarify-screenshot-default
+description: Add screenshot option to clarify questions.
+version: 1.0.0
+author: Hermes Agent
+license: MIT
+metadata:
+  hermes:
+    tags: [clarify, screenshot, ui, config, error]
+    related_skills: [task-brief-template]
+---
+
+# Clarify 截图默认项
+
+> **触发时机**：使用 `clarify` 工具提问时，若问题涉及界面、配置、报错、节点列表、面板数字等可视化信息。
+
+## When to Use
+
+- 使用 `clarify` 工具提问时，若问题涉及界面、配置、报错、节点列表、面板数字等可视化信息。
+
+## 规则
+
+- 在 `clarify` 的 `questions` 中，若问题涉及需要看屏幕/配置/报错才能回答的内容，**自动在 `choices` 首位加入** `"请发一张截图"`。
+- 其余选项保持原样。
+- 若问题不涉及可视化信息，则不加。
+
+## 示例
+
+```
+问题：你的 Clash Verge 配置页显示的节点数是多少？
+choices:
+  - 请发一张截图
+  - 63 个
+  - 77 个
+  - 其他
+```

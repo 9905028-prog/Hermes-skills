@@ -1,0 +1,57 @@
+#!/bin/sh
+
+set -eu
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+SETUP="$SCRIPT_DIR/setup.sh"
+SUMMARY_AWK="$SCRIPT_DIR/summarize-detect.awk"
+
+usage() {
+    printf '%s\n' \
+        "PDF Inspector skill launcher" \
+        "" \
+        "Usage:" \
+        "  pdf-inspector pdf2md <pdf> [output.md] [upstream options]" \
+        "  pdf-inspector detect-pdf <pdf> [--json] [--analyze]" \
+        "  pdf-inspector detect-summary <pdf> [--analyze]" \
+        "  pdf-inspector dump-ops <pdf> [page] [search]" \
+        "  pdf-inspector setup [--force]" \
+        "  pdf-inspector doctor" \
+        "  pdf-inspector help" \
+        "" \
+        "Wrapper extension:" \
+        "  --password-file <path>  Read an encrypted-PDF password from a file" \
+        "" \
+        "All other arguments are passed unchanged to the upstream binary."
+}
+
+run_upstream() {
+    upstream_binary=$1
+    shift
+    bin_dir=$("$_SETUP" --print-bin-dir)
+    exec "$bin_dir/$upstream_binary" "$@"
+}
+
+run_detect_summary() {
+    bin_dir=$("$_SETUP" --print-bin-dir)
+    set +e
+    "$bin_dir/detect-pdf" "$@" --json
+    set -e
+}
+
+command_name=${1:-help}
+case "$command_name" in
+    pdf2md) shift; run_upstream pdf2md "$@" ;;
+    detect-pdf|detect) shift; run_upstream detect-pdf "$@" ;;
+    detect-summary|summary) shift; run_detect_summary "$@" ;;
+    dump-ops|dump_ops) shift; run_upstream dump_ops "$@" ;;
+    setup) shift; exec "$SETUP" "$@" ;;
+    doctor)
+        "$SETUP" --check
+        ;;
+    help|-h|--help) usage ;;
+    *)
+        printf 'pdf-inspector: unknown command: %s\n' "$command_name" >&2
+        usage >&2
+        exit 2
+        ;;
+esac

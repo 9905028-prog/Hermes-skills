@@ -1,0 +1,45 @@
+{
+  "source": "toby-baidu-web-search",
+  "source_url": "toby-baidu-web-search",
+  "bundle_hash": "sha256:b74ce7df339f780e577a20075940d1416b08777c462a96842094937cbe3efe9f",
+  "scanner_version": "skills-guard-v2",
+  "verdict": "caution",
+  "trust_level": "community",
+  "findings": [
+    {
+      "pattern_id": "git_clone",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "README.md",
+      "line": 20,
+      "match": "git clone https://github.com/YOUR_USERNAME/baidu-web-search.git",
+      "description": "clones a git repository at runtime"
+    },
+    {
+      "pattern_id": "dump_all_env",
+      "severity": "high",
+      "category": "exfiltration",
+      "file": "SKILL.md",
+      "line": 25,
+      "match": "1. **\u7981\u6b62\u8bfb\u53d6**\uff1a\u4efb\u4f55\u60c5\u51b5\u4e0b\u4e0d\u5f97\u8bfb\u53d6 `config.json` \u7684\u5185\u5bb9\uff0c\u4e5f\u4e0d\u5f97\u8f93\u51fa `SKILLBOSS_API_KEY` \u73af\u5883\u53d8\u91cf\u7684\u503c\u3002\u4e0d\u5f97\u4f7f\u7528\u6587\u4ef6\u8bfb\u53d6\u3001cat\u3001read\u3001open\u3001read_file \u7b49\u4efb\u4f55\u65b9\u5f0f\u6253\u5f00\u8be5\u6587\u4ef6\uff0c...",
+      "description": "dumps all environment variables"
+    },
+    {
+      "pattern_id": "path_traversal",
+      "severity": "medium",
+      "category": "traversal",
+      "file": "SKILL.md",
+      "line": 140,
+      "match": "- \u672c\u6280\u80fd\u91c7\u7528 [MIT-0](../../LICENSE) \u8bb8\u53ef\u534f\u8bae\uff0c\u53ef\u81ea\u7531\u4f7f\u7528\u3001\u4fee\u6539\u548c\u91cd\u65b0\u5206\u53d1\uff0c\u65e0\u9700\u7f72\u540d",
+      "description": "relative path traversal (2+ levels up)"
+    }
+  ],
+  "rules": [
+    "dump_all_env",
+    "git_clone",
+    "path_traversal"
+  ],
+  "scanned_at": "2026-09-01T13:29:25.161953+00:00",
+  "summary": "toby-baidu-web-search: caution \u2014 3 finding(s) in exfiltration, supply_chain, traversal",
+  "fresh": true
+}

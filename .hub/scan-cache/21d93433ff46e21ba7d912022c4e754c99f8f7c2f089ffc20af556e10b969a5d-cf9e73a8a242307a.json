@@ -1,0 +1,25 @@
+{
+  "source": "official",
+  "source_url": "official/mcp\\mcporter",
+  "bundle_hash": "sha256:21d93433ff46e21ba7d912022c4e754c99f8f7c2f089ffc20af556e10b969a5d",
+  "scanner_version": "skills-guard-v1",
+  "verdict": "safe",
+  "trust_level": "builtin",
+  "findings": [
+    {
+      "pattern_id": "unpinned_npm_install",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 28,
+      "match": "npm install -g mcporter",
+      "description": "npm install without version pinning"
+    }
+  ],
+  "rules": [
+    "unpinned_npm_install"
+  ],
+  "scanned_at": "2026-07-31T14:49:58.644531+00:00",
+  "summary": "mcporter: safe \u2014 1 finding(s) in supply_chain",
+  "fresh": true
+}

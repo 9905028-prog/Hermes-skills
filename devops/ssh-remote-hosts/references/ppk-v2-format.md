@@ -1,0 +1,1 @@
+PPK v2 binary format reference. Public blob: key_type(str), e(mpint), n(mpint). Private blob: d, p, q, qInv (4 mpints, NOT 11 fields). Derive dP1=(d-1)%(p-1), dQ1=(d-1)%(q-1). e not always 65537 (e.g. 37 seen). OpenSSH new-format private key building is fragile on OpenSSH 10.3 + OpenSSL 3.5.7; use puttygen.

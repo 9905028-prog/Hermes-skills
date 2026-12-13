@@ -1,0 +1,286 @@
+{
+  "source": "skills-sh/gracefullight/stock-checker/stock-analysis",
+  "source_url": "https://github.com/gracefullight/stock-checker/tree/fb49051a315477d01e09688e05af907f463e77dc/.agents/skills/stock-analysis",
+  "bundle_hash": "sha256:ef9f86909b1cf628ee42881cf4dcc7d854e0fde117e62e98172fc730b857a5e7",
+  "scanner_version": "skills-guard-v2",
+  "verdict": "safe",
+  "trust_level": "community",
+  "findings": [
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "README.md",
+      "line": 19,
+      "match": "uv run scripts/analyze_stock.py AAPL",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "README.md",
+      "line": 20,
+      "match": "uv run scripts/analyze_stock.py AAPL MSFT GOOGL",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "README.md",
+      "line": 25,
+      "match": "uv run scripts/analyze_stock.py BTC-USD",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "README.md",
+      "line": 26,
+      "match": "uv run scripts/analyze_stock.py ETH-USD SOL-USD",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "README.md",
+      "line": 32,
+      "match": "uv run scripts/portfolio.py create \"My Portfolio\"",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "README.md",
+      "line": 33,
+      "match": "uv run scripts/portfolio.py add AAPL --quantity 100 --cost 150",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "README.md",
+      "line": 34,
+      "match": "uv run scripts/portfolio.py add BTC-USD --quantity 0.5 --cost 40000",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "README.md",
+      "line": 35,
+      "match": "uv run scripts/portfolio.py show",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "README.md",
+      "line": 38,
+      "match": "uv run scripts/analyze_stock.py --portfolio \"My Portfolio\"",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "README.md",
+      "line": 39,
+      "match": "uv run scripts/analyze_stock.py --portfolio \"My Portfolio\" --period weekly",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 19,
+      "match": "uv run {baseDir}/scripts/analyze_stock.py AAPL",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 20,
+      "match": "uv run {baseDir}/scripts/analyze_stock.py MSFT --output json",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 26,
+      "match": "uv run {baseDir}/scripts/analyze_stock.py AAPL MSFT GOOGL",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 34,
+      "match": "uv run {baseDir}/scripts/analyze_stock.py BTC-USD",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 35,
+      "match": "uv run {baseDir}/scripts/analyze_stock.py ETH-USD SOL-USD",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 54,
+      "match": "uv run {baseDir}/scripts/portfolio.py create \"My Portfolio\"",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 57,
+      "match": "uv run {baseDir}/scripts/portfolio.py add AAPL --quantity 100 --cost 150.00",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 58,
+      "match": "uv run {baseDir}/scripts/portfolio.py add BTC-USD --quantity 0.5 --cost 40000 --portfolio \"My Portfolio\"",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 61,
+      "match": "uv run {baseDir}/scripts/portfolio.py show",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 64,
+      "match": "uv run {baseDir}/scripts/portfolio.py update AAPL --quantity 150",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 65,
+      "match": "uv run {baseDir}/scripts/portfolio.py remove BTC-USD",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 68,
+      "match": "uv run {baseDir}/scripts/portfolio.py list",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 69,
+      "match": "uv run {baseDir}/scripts/portfolio.py delete \"My Portfolio\"",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 80,
+      "match": "uv run {baseDir}/scripts/analyze_stock.py --portfolio \"My Portfolio\"",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 83,
+      "match": "uv run {baseDir}/scripts/analyze_stock.py --portfolio \"My Portfolio\" --period weekly",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 84,
+      "match": "uv run {baseDir}/scripts/analyze_stock.py -p \"My Portfolio\" --period monthly",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 94,
+      "match": "- \u2705 CORRECT: `uv run {baseDir}/scripts/analyze_stock.py BAC`",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 95,
+      "match": "- \u2705 CORRECT: `uv run {baseDir}/scripts/analyze_stock.py BTC-USD`",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 96,
+      "match": "- \u274c WRONG: `uv run {baseDir}/scripts/analyze_stock.py === BANK OF AMERICA (BAC) - Q4 2025 EARNINGS ===`",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    },
+    {
+      "pattern_id": "uv_run",
+      "severity": "medium",
+      "category": "supply_chain",
+      "file": "SKILL.md",
+      "line": 97,
+      "match": "- \u274c WRONG: `uv run {baseDir}/scripts/analyze_stock.py \"Bank of America\"`",
+      "description": "uv run (may auto-install unpinned dependencies)"
+    }
+  ],
+  "rules": [
+    "uv_run"
+  ],
+  "scanned_at": "2026-09-01T13:03:52.479557+00:00",
+  "summary": "stock-analysis: safe \u2014 30 finding(s) in supply_chain",
+  "fresh": true
+}

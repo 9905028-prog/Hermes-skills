@@ -1,0 +1,51 @@
+---
+name: post-task-lesson
+description: Extract lessons and patch skills after tasks.
+version: 1.0.0
+author: Hermes Agent
+license: MIT
+metadata:
+  hermes:
+    tags: [post-task, lesson, skill, continuous-improvement]
+    related_skills: [skill_manage, task-brief-template]
+---
+
+# 任务后经验沉淀
+
+> **触发时机**：任何任务完成后，自动触发。
+
+## When to Use
+
+- 任何任务完成后（验证通过、交付确认后），自动触发。
+
+## 执行步骤
+
+
+1. **回顾任务**：本次任务的目标、输入、执行过程、最终结果。
+2. **提取教训**：
+   - 哪些步骤顺利，可复用？
+   - 哪些地方卡住/出错，根因是什么？
+   - 用户有哪些反馈/纠正？
+   - 有没有更好的工具/路径/配置？
+3. **定位目标 skill**：
+   - 如果任务涉及某个已有 skill（如 `proxy-server`、`test-then-report`），则 patch 该 skill。
+   - 如果是全新领域，则考虑新建 skill 或添加到 `task-brief-template` 的变体。
+4. **执行 patch**：
+   - 使用 `skill_manage(action='patch')` 将教训写入目标 skill 的 `## 经验教训` 或 `## 常见坑` 区块。
+   - 格式：`YYYY-MM-DD：简述教训 → 推荐做法`。
+5. **验证**：读取修改后的 skill，确认内容已写入。
+
+## 示例
+
+```
+任务：诊断 Clash Verge 节点数少于 v2rayNG
+结果：发现两客户端订阅链接不同，且转换服务丢失 http 类型节点
+教训：
+- 不要假设两客户端用同一链接，必须先核对
+- 转换服务（pages.dev）会过滤不支持的协议
+- Mihomo 内核对 http 类型兼容性差
+
+patch 目标：proxy-server skill
+写入位置：## 常见坑
+内容：2026-12-03：Clash Verge 节点数少于 v2rayNG 时，先核对订阅链接是否一致；转换服务会丢失不支持协议；Mihomo 对 http 类型兼容性差。
+```

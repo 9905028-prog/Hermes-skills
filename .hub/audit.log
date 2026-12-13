@@ -1,0 +1,16 @@
+2026-06-10T09:03:49Z INSTALL searxng-search official:builtin safe sha256:7714502ee6f4c801
+2026-07-08T09:51:09Z INSTALL honcho official:builtin dangerous sha256:3092e450107aab14
+2026-07-08T09:51:14Z INSTALL lbo-model official:builtin safe sha256:d54dcd27dc94e29d
+2026-07-08T09:51:19Z INSTALL mcporter official:builtin safe sha256:7b74dfd40934979e
+2026-07-31T14:49:57Z INSTALL searxng-search official:builtin safe sha256:3edc4eaaf2e01e29
+2026-07-31T14:49:57Z INSTALL honcho official:builtin dangerous sha256:75dd388a17be3c15
+2026-07-31T14:49:58Z INSTALL lbo-model official:builtin safe sha256:8c8263d8b80f9be4
+2026-07-31T14:49:58Z INSTALL mcporter official:builtin safe sha256:21d93433ff46e21b
+2026-09-01T13:02:39Z INSTALL gog skills.sh:community safe sha256:022689e7f98faa26
+2026-09-01T13:03:38Z INSTALL nano-pdf skills.sh:community safe sha256:72998e808ee1165e
+2026-09-01T13:03:52Z INSTALL stock-analysis skills.sh:community safe sha256:ef9f86909b1cf628
+2026-09-01T13:27:20Z BLOCKED auto-updater-skill clawhub:community caution 3_findings
+2026-09-01T13:29:25Z BLOCKED toby-baidu-web-search clawhub:community caution 3_findings
+2026-09-01T14:11:04Z INSTALL weather skills.sh:community safe sha256:63b03756ec3f2961
+2026-12-09T05:56:35Z BLOCKED stock_analyzer url:community caution 2_findings
+2026-12-09T06:09:04Z INSTALL stock_analyzer url:community caution sha256:a91af5b8e5e43d7f

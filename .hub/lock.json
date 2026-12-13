@@ -1,0 +1,654 @@
+{
+  "version": 1,
+  "installed": {
+    "searxng-search": {
+      "source": "official",
+      "identifier": "official/research\\searxng-search",
+      "trust_level": "builtin",
+      "scan_verdict": "safe",
+      "content_hash": "sha256:3edc4eaaf2e01e29",
+      "install_path": "searxng-search",
+      "files": [
+        "SKILL.md",
+        "scripts\\searxng.sh"
+      ],
+      "metadata": {},
+      "scan_provenance": {
+        "source": "official",
+        "source_url": "official/research\\searxng-search",
+        "bundle_hash": "sha256:3edc4eaaf2e01e29ee63dba5e2949eab70fd0ffa843fb134ca97222fe021ee51",
+        "scanner_version": "skills-guard-v1",
+        "verdict": "safe",
+        "trust_level": "builtin",
+        "findings": [
+          {
+            "pattern_id": "unpinned_pip_install",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 143,
+            "match": "pip install searxng",
+            "description": "pip install without version pinning"
+          }
+        ],
+        "rules": [
+          "unpinned_pip_install"
+        ],
+        "scanned_at": "2026-07-31T14:49:57.380464+00:00",
+        "summary": "searxng-search: safe — 1 finding(s) in supply_chain",
+        "fresh": true
+      },
+      "installed_at": "2026-07-31T14:49:57.389463+00:00",
+      "updated_at": "2026-07-31T14:49:57.389463+00:00"
+    },
+    "honcho": {
+      "source": "official",
+      "identifier": "official/autonomous-ai-agents\\honcho",
+      "trust_level": "builtin",
+      "scan_verdict": "dangerous",
+      "content_hash": "sha256:75dd388a17be3c15",
+      "install_path": "honcho",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {},
+      "scan_provenance": {
+        "source": "official",
+        "source_url": "official/autonomous-ai-agents\\honcho",
+        "bundle_hash": "sha256:75dd388a17be3c15879cb03f79a23e27c4d63923fd37fdefa709f7db61a87006",
+        "scanner_version": "skills-guard-v1",
+        "verdict": "dangerous",
+        "trust_level": "builtin",
+        "findings": [
+          {
+            "pattern_id": "hermes_config_mod",
+            "severity": "critical",
+            "category": "persistence",
+            "file": "SKILL.md",
+            "line": 392,
+            "match": "Run `hermes honcho setup`. Ensure `memory.provider: honcho` is in `~/.hermes/config.yaml`.",
+            "description": "references Hermes configuration files directly"
+          }
+        ],
+        "rules": [
+          "hermes_config_mod"
+        ],
+        "scanned_at": "2026-07-31T14:49:57.833461+00:00",
+        "summary": "honcho: dangerous — 1 finding(s) in persistence",
+        "fresh": true
+      },
+      "installed_at": "2026-07-31T14:49:57.839462+00:00",
+      "updated_at": "2026-07-31T14:49:57.839462+00:00"
+    },
+    "lbo-model": {
+      "source": "official",
+      "identifier": "official/finance\\lbo-model",
+      "trust_level": "builtin",
+      "scan_verdict": "safe",
+      "content_hash": "sha256:8c8263d8b80f9be4",
+      "install_path": "lbo-model",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {},
+      "scan_provenance": {
+        "source": "official",
+        "source_url": "official/finance\\lbo-model",
+        "bundle_hash": "sha256:8c8263d8b80f9be47e48d2c2c6572fb01f6252d2a3fabbaf17922bb6eb3939a1",
+        "scanner_version": "skills-guard-v1",
+        "verdict": "safe",
+        "trust_level": "builtin",
+        "findings": [],
+        "rules": [],
+        "scanned_at": "2026-07-31T14:49:58.262096+00:00",
+        "summary": "lbo-model: clean scan, no threats detected",
+        "fresh": true
+      },
+      "installed_at": "2026-07-31T14:49:58.268208+00:00",
+      "updated_at": "2026-07-31T14:49:58.268208+00:00"
+    },
+    "mcporter": {
+      "source": "official",
+      "identifier": "official/mcp\\mcporter",
+      "trust_level": "builtin",
+      "scan_verdict": "safe",
+      "content_hash": "sha256:21d93433ff46e21b",
+      "install_path": "mcporter",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {},
+      "scan_provenance": {
+        "source": "official",
+        "source_url": "official/mcp\\mcporter",
+        "bundle_hash": "sha256:21d93433ff46e21ba7d912022c4e754c99f8f7c2f089ffc20af556e10b969a5d",
+        "scanner_version": "skills-guard-v1",
+        "verdict": "safe",
+        "trust_level": "builtin",
+        "findings": [
+          {
+            "pattern_id": "unpinned_npm_install",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 28,
+            "match": "npm install -g mcporter",
+            "description": "npm install without version pinning"
+          }
+        ],
+        "rules": [
+          "unpinned_npm_install"
+        ],
+        "scanned_at": "2026-07-31T14:49:58.644531+00:00",
+        "summary": "mcporter: safe — 1 finding(s) in supply_chain",
+        "fresh": true
+      },
+      "installed_at": "2026-07-31T14:49:58.650092+00:00",
+      "updated_at": "2026-07-31T14:49:58.650092+00:00"
+    },
+    "yuanbao": {
+      "source": "official",
+      "identifier": "official/yuanbao",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:28118b96884a5276",
+      "install_path": "yuanbao",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-07-26T12:48:31.856339+00:00",
+      "updated_at": "2026-07-26T12:48:31.856339+00:00"
+    },
+    "gog": {
+      "source": "skills.sh",
+      "identifier": "skills-sh/steipete/clawdis/gog",
+      "trust_level": "community",
+      "scan_verdict": "safe",
+      "content_hash": "sha256:022689e7f98faa26",
+      "install_path": "gog",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "source_url": "https://github.com/steipete/clawdis/tree/f61666a6fa655d14d048b16338b1d49943399dea/skills/gog",
+        "source_revision": "f61666a6fa655d14d048b16338b1d49943399dea",
+        "detail_url": "https://skills.sh/steipete/clawdis/gog",
+        "repo_url": "https://github.com/steipete/clawdis"
+      },
+      "scan_provenance": {
+        "source": "skills-sh/steipete/clawdis/gog",
+        "source_url": "https://github.com/steipete/clawdis/tree/f61666a6fa655d14d048b16338b1d49943399dea/skills/gog",
+        "bundle_hash": "sha256:022689e7f98faa2657d096b2aa014bb9b1e959ab28447e9b0093b460c16a919f",
+        "scanner_version": "skills-guard-v2",
+        "verdict": "safe",
+        "trust_level": "community",
+        "findings": [],
+        "rules": [],
+        "scanned_at": "2026-09-01T13:02:39.939290+00:00",
+        "summary": "gog: clean scan, no threats detected",
+        "fresh": true
+      },
+      "installed_at": "2026-09-01T13:02:39.945424+00:00",
+      "updated_at": "2026-09-01T13:02:39.945433+00:00"
+    },
+    "nano-pdf": {
+      "source": "skills.sh",
+      "identifier": "skills-sh/steipete/clawdis/nano-pdf",
+      "trust_level": "community",
+      "scan_verdict": "safe",
+      "content_hash": "sha256:72998e808ee1165e",
+      "install_path": "nano-pdf",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "source_url": "https://github.com/steipete/clawdis/tree/f61666a6fa655d14d048b16338b1d49943399dea/skills/nano-pdf",
+        "source_revision": "f61666a6fa655d14d048b16338b1d49943399dea"
+      },
+      "scan_provenance": {
+        "source": "skills-sh/steipete/clawdis/nano-pdf",
+        "source_url": "https://github.com/steipete/clawdis/tree/f61666a6fa655d14d048b16338b1d49943399dea/skills/nano-pdf",
+        "bundle_hash": "sha256:72998e808ee1165e161be5bdb02e1656f093482d6496394f41384c509b3303fb",
+        "scanner_version": "skills-guard-v2",
+        "verdict": "safe",
+        "trust_level": "community",
+        "findings": [],
+        "rules": [],
+        "scanned_at": "2026-09-01T13:03:38.265028+00:00",
+        "summary": "nano-pdf: clean scan, no threats detected",
+        "fresh": true
+      },
+      "installed_at": "2026-09-01T13:03:38.272281+00:00",
+      "updated_at": "2026-09-01T13:03:38.272290+00:00"
+    },
+    "stock-analysis": {
+      "source": "skills.sh",
+      "identifier": "skills-sh/gracefullight/stock-checker/stock-analysis",
+      "trust_level": "community",
+      "scan_verdict": "safe",
+      "content_hash": "sha256:ef9f86909b1cf628",
+      "install_path": "stock-analysis",
+      "files": [
+        "SKILL.md",
+        "App-Plan.md",
+        "README.md",
+        "TODO.md",
+        "_meta.json",
+        "scripts/analyze_stock.py",
+        "scripts/portfolio.py"
+      ],
+      "metadata": {
+        "source_url": "https://github.com/gracefullight/stock-checker/tree/fb49051a315477d01e09688e05af907f463e77dc/.agents/skills/stock-analysis",
+        "source_revision": "fb49051a315477d01e09688e05af907f463e77dc"
+      },
+      "scan_provenance": {
+        "source": "skills-sh/gracefullight/stock-checker/stock-analysis",
+        "source_url": "https://github.com/gracefullight/stock-checker/tree/fb49051a315477d01e09688e05af907f463e77dc/.agents/skills/stock-analysis",
+        "bundle_hash": "sha256:ef9f86909b1cf628ee42881cf4dcc7d854e0fde117e62e98172fc730b857a5e7",
+        "scanner_version": "skills-guard-v2",
+        "verdict": "safe",
+        "trust_level": "community",
+        "findings": [
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "README.md",
+            "line": 19,
+            "match": "uv run scripts/analyze_stock.py AAPL",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "README.md",
+            "line": 20,
+            "match": "uv run scripts/analyze_stock.py AAPL MSFT GOOGL",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "README.md",
+            "line": 25,
+            "match": "uv run scripts/analyze_stock.py BTC-USD",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "README.md",
+            "line": 26,
+            "match": "uv run scripts/analyze_stock.py ETH-USD SOL-USD",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "README.md",
+            "line": 32,
+            "match": "uv run scripts/portfolio.py create \"My Portfolio\"",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "README.md",
+            "line": 33,
+            "match": "uv run scripts/portfolio.py add AAPL --quantity 100 --cost 150",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "README.md",
+            "line": 34,
+            "match": "uv run scripts/portfolio.py add BTC-USD --quantity 0.5 --cost 40000",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "README.md",
+            "line": 35,
+            "match": "uv run scripts/portfolio.py show",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "README.md",
+            "line": 38,
+            "match": "uv run scripts/analyze_stock.py --portfolio \"My Portfolio\"",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "README.md",
+            "line": 39,
+            "match": "uv run scripts/analyze_stock.py --portfolio \"My Portfolio\" --period weekly",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 19,
+            "match": "uv run {baseDir}/scripts/analyze_stock.py AAPL",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 20,
+            "match": "uv run {baseDir}/scripts/analyze_stock.py MSFT --output json",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 26,
+            "match": "uv run {baseDir}/scripts/analyze_stock.py AAPL MSFT GOOGL",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 34,
+            "match": "uv run {baseDir}/scripts/analyze_stock.py BTC-USD",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 35,
+            "match": "uv run {baseDir}/scripts/analyze_stock.py ETH-USD SOL-USD",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 54,
+            "match": "uv run {baseDir}/scripts/portfolio.py create \"My Portfolio\"",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 57,
+            "match": "uv run {baseDir}/scripts/portfolio.py add AAPL --quantity 100 --cost 150.00",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 58,
+            "match": "uv run {baseDir}/scripts/portfolio.py add BTC-USD --quantity 0.5 --cost 40000 --portfolio \"My Portfolio\"",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 61,
+            "match": "uv run {baseDir}/scripts/portfolio.py show",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 64,
+            "match": "uv run {baseDir}/scripts/portfolio.py update AAPL --quantity 150",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 65,
+            "match": "uv run {baseDir}/scripts/portfolio.py remove BTC-USD",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 68,
+            "match": "uv run {baseDir}/scripts/portfolio.py list",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 69,
+            "match": "uv run {baseDir}/scripts/portfolio.py delete \"My Portfolio\"",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 80,
+            "match": "uv run {baseDir}/scripts/analyze_stock.py --portfolio \"My Portfolio\"",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 83,
+            "match": "uv run {baseDir}/scripts/analyze_stock.py --portfolio \"My Portfolio\" --period weekly",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 84,
+            "match": "uv run {baseDir}/scripts/analyze_stock.py -p \"My Portfolio\" --period monthly",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 94,
+            "match": "- ✅ CORRECT: `uv run {baseDir}/scripts/analyze_stock.py BAC`",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 95,
+            "match": "- ✅ CORRECT: `uv run {baseDir}/scripts/analyze_stock.py BTC-USD`",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 96,
+            "match": "- ❌ WRONG: `uv run {baseDir}/scripts/analyze_stock.py === BANK OF AMERICA (BAC) - Q4 2025 EARNINGS ===`",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          },
+          {
+            "pattern_id": "uv_run",
+            "severity": "medium",
+            "category": "supply_chain",
+            "file": "SKILL.md",
+            "line": 97,
+            "match": "- ❌ WRONG: `uv run {baseDir}/scripts/analyze_stock.py \"Bank of America\"`",
+            "description": "uv run (may auto-install unpinned dependencies)"
+          }
+        ],
+        "rules": [
+          "uv_run"
+        ],
+        "scanned_at": "2026-09-01T13:03:52.479557+00:00",
+        "summary": "stock-analysis: safe — 30 finding(s) in supply_chain",
+        "fresh": true
+      },
+      "installed_at": "2026-09-01T13:03:52.566383+00:00",
+      "updated_at": "2026-09-01T13:03:52.566391+00:00"
+    },
+    "weather": {
+      "source": "skills.sh",
+      "identifier": "skills-sh/steipete/clawdis/weather",
+      "trust_level": "community",
+      "scan_verdict": "safe",
+      "content_hash": "sha256:63b03756ec3f2961",
+      "install_path": "weather",
+      "files": [
+        "SKILL.md"
+      ],
+      "metadata": {
+        "source_url": "https://github.com/steipete/clawdis/tree/9d10dcb5d39d09be94f48a1bfce1dbfd7a256903/skills/weather",
+        "source_revision": "9d10dcb5d39d09be94f48a1bfce1dbfd7a256903"
+      },
+      "scan_provenance": {
+        "source": "skills-sh/steipete/clawdis/weather",
+        "source_url": "https://github.com/steipete/clawdis/tree/9d10dcb5d39d09be94f48a1bfce1dbfd7a256903/skills/weather",
+        "bundle_hash": "sha256:63b03756ec3f29619012e605bc992963cf602c208d8420af655b246e6327fd07",
+        "scanner_version": "skills-guard-v2",
+        "verdict": "safe",
+        "trust_level": "community",
+        "findings": [],
+        "rules": [],
+        "scanned_at": "2026-09-01T14:11:04.111196+00:00",
+        "summary": "weather: clean scan, no threats detected",
+        "fresh": true
+      },
+      "installed_at": "2026-09-01T14:11:04.133365+00:00",
+      "updated_at": "2026-09-01T14:11:04.133377+00:00"
+    },
+    "rss-feeds": {
+      "source": "official",
+      "identifier": "official/research/rss-feeds",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:10674c52ae6ca2f6",
+      "install_path": "research/rss-feeds",
+      "files": [
+        "SKILL.md",
+        "scripts/feed.py"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-09-11T02:59:21.656427+00:00",
+      "updated_at": "2026-09-11T02:59:21.656427+00:00"
+    },
+    "reddit-reading": {
+      "source": "official",
+      "identifier": "official/social-media/reddit-reading",
+      "trust_level": "builtin",
+      "scan_verdict": "backfilled",
+      "content_hash": "sha256:e74aabacf82acb64",
+      "install_path": "social-media/reddit-reading",
+      "files": [
+        "SKILL.md",
+        "scripts/reddit.py"
+      ],
+      "metadata": {
+        "backfilled_from": "optional-skills"
+      },
+      "installed_at": "2026-09-11T02:59:21.681915+00:00",
+      "updated_at": "2026-09-11T02:59:21.681915+00:00"
+    },
+    "stock_analyzer": {
+      "source": "url",
+      "identifier": "https://raw.githubusercontent.com/ZhuLinsen/daily_stock_analysis/main/SKILL.md",
+      "trust_level": "community",
+      "scan_verdict": "caution",
+      "content_hash": "sha256:a91af5b8e5e43d7f",
+      "install_path": "finance/stock_analyzer",
+      "files": [
+        "SKILL.md",
+        "scripts/check_env.py"
+      ],
+      "metadata": {
+        "url": "https://raw.githubusercontent.com/ZhuLinsen/daily_stock_analysis/main/SKILL.md",
+        "source_url": "https://raw.githubusercontent.com/ZhuLinsen/daily_stock_analysis/main/SKILL.md",
+        "awaiting_name": false
+      },
+      "scan_provenance": {
+        "bundle_hash": "sha256:a91af5b8e5e43d7f692471a951447adcbf67a6ca0eecea2dd07368b8fab9e5da",
+        "scanner_version": "skills-guard-v17",
+        "source": "https://raw.githubusercontent.com/ZhuLinsen/daily_stock_analysis/main/SKILL.md",
+        "source_url": "https://raw.githubusercontent.com/ZhuLinsen/daily_stock_analysis/main/SKILL.md",
+        "trust_level": "community",
+        "verdict": "caution",
+        "findings": [
+          {
+            "pattern_id": "python_os_environ",
+            "severity": "high",
+            "category": "exfiltration",
+            "file": "scripts/check_env.py",
+            "line": 30,
+            "match": "os.environ[\"http_proxy\"] = proxy_url",
+            "description": "accesses os.environ outside comments/docstrings (potential env dump)"
+          },
+          {
+            "pattern_id": "python_os_environ",
+            "severity": "high",
+            "category": "exfiltration",
+            "file": "scripts/check_env.py",
+            "line": 31,
+            "match": "os.environ[\"https_proxy\"] = proxy_url",
+            "description": "accesses os.environ outside comments/docstrings (potential env dump)"
+          }
+        ],
+        "rules": [
+          "python_os_environ"
+        ],
+        "scanned_at": "2026-12-09T05:56:35.321356+00:00",
+        "summary": "stock_analyzer: caution — 2 finding(s) in exfiltration",
+        "fresh": false
+      },
+      "installed_at": "2026-12-09T06:09:04.861222+00:00",
+      "updated_at": "2026-12-09T06:09:04.861222+00:00"
+    }
+  }
+}

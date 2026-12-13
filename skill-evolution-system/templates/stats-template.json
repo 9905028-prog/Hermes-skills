@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "created": "2026-06-05T00:00:00",
+  "description": "技能统计边车文件模板",
+  "skills": {
+    "skill-name": {
+      "use_count": 0,
+      "last_used": null,
+      "first_used": null,
+      "categories": ["category-name"],
+      "avg_duration_seconds": null,
+      "success_rate": 1.0,
+      "error_count": 0,
+      "status": "active"
+    }
+  }
+}
